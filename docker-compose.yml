@@ -1,4 +1,22 @@
 services:
+  # Web principal (okarea.es)
+  frontapp:
+    build:
+      context: ./frontapp
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://okarea.es/api/v1}
+    image: ghcr.io/yago-rueda-24/okarea/frontapp:latest
+    container_name: okarea-frontapp-prod
+    restart: unless-stopped
+    depends_on:
+      - server
+    networks:
+      proxy:
+        aliases:
+          - okarea-web
+
+  # Blog secundario (blog.okarea.es)
   frontend:
     build:
       context: ./frontend
@@ -6,14 +24,14 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL:-https://okarea.es/api/v1}
     image: ghcr.io/yago-rueda-24/okarea/frontend:latest
-    container_name: okarea-frontend-prod
+    container_name: okarea-blog-prod
     restart: unless-stopped
     depends_on:
       - server
     networks:
       proxy:
         aliases:
-          - okarea
+          - okarea-blog
 
   server:
     build:
@@ -28,7 +46,9 @@ services:
       - db
       - minio
     networks:
-      - proxy
+      proxy:
+        aliases:
+          - okarea-api
 
   db:
     image: postgres:16-alpine
