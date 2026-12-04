@@ -358,16 +358,16 @@ export default function Welcome() {
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#faa18f]/40 text-[#faa18f] text-xs font-semibold uppercase tracking-wider mb-5 shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Universo Okarea</span>
+            <span>La app de Okarea</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-tight text-[#111827]">
-            Moda de Autor <br className="hidden sm:block" />
-            <span className="text-[#faa18f]">y Artesanía Local</span>
+            Tu estilo, <br className="hidden sm:block" />
+            <span className="text-[#faa18f]">en una sola app</span>
           </h2>
 
           <p className="mt-5 text-sm sm:text-base md:text-lg text-[#4b5563] font-sans max-w-2xl leading-relaxed">
-            Descubre colecciones seleccionadas de ropa, bolsos, calzado y accesorios, creadas por diseñadores y artesanos que comparten nuestra pasión por los detalles y la autenticidad.
+            Okarea es la aplicación que te ayuda a sacar el máximo partido a tu armario: organiza tus prendas, combínalas y recibe consejo personalizado de expertos en imagen.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-10 w-full max-w-3xl font-sans text-left">
@@ -376,10 +376,10 @@ export default function Welcome() {
                 <Sparkles className="w-5 h-5" />
               </div>
               <h4 className="font-fraunces font-bold text-base text-[#111827] mb-1">
-                Colección Seleccionada
+                Tu Armario Digital
               </h4>
               <p className="text-xs text-[#4b5563] leading-relaxed">
-                Prendas y complementos únicos diseñados para destacar con estilo propio y atemporal.
+                Guarda y organiza todas tus prendas en un solo lugar para tener siempre a mano lo que tienes.
               </p>
             </div>
 
@@ -388,10 +388,10 @@ export default function Welcome() {
                 <Compass className="w-5 h-5" />
               </div>
               <h4 className="font-fraunces font-bold text-base text-[#111827] mb-1">
-                Artesanos de Proximidad
+                Crea tus Outfits
               </h4>
               <p className="text-xs text-[#4b5563] leading-relaxed">
-                Apoyamos a talleres locales y marcas que cuidan cada puntada y cada material.
+                Combina tus prendas y diseña looks completos para cada ocasión.
               </p>
             </div>
 
@@ -400,29 +400,21 @@ export default function Welcome() {
                 <Calendar className="w-5 h-5" />
               </div>
               <h4 className="font-fraunces font-bold text-base text-[#111827] mb-1">
-                Eventos & Encuentros
+                Asesoría Personalizada
               </h4>
               <p className="text-xs text-[#4b5563] leading-relaxed">
-                Espacios y actividades donde descubrir tendencias, conectar y vivir la moda.
+                Reserva una sesión con nuestros expertos y recibe recomendaciones a tu medida.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Link
-              to="/ropa"
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#faa18f] hover:bg-[#e08370] text-white text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 font-fraunces"
-            >
-              <span>Explorar Colección</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/eventos"
-              className="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-gray-50 text-[#111827] border border-[#faa18f]/40 text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl transition-all shadow-xs flex items-center justify-center font-fraunces"
-            >
-              <span>Ver Eventos</span>
-            </Link>
-          </div>
+          <a
+            href="https://okarea.es"
+            className="w-full sm:w-auto px-8 py-3.5 bg-[#faa18f] hover:bg-[#e08370] text-white text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 font-fraunces"
+          >
+            <span>Probar la app</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 

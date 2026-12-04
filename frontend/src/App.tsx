@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Welcome from './routes/Welcome';
 import Navbar from './components/Navbar';
+
 import Articulos from './routes/Articulos';
 import ProductInfo from './routes/ProductInfo';
 import Eventos from './routes/Eventos';
@@ -83,7 +84,7 @@ function App() {
         <Route path="/product-info" element={<ProductInfo />} />
         <Route path="/product-info/:id" element={<ProductInfo />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
+      </Routes>8
     </div>
   );
 }
