@@ -22,19 +22,28 @@ export class TypeOrmOutfitRepository {
   async createAndSave(
     userId: string,
     dto: CreateOutfitDto,
-    creadorId?: string,
+    creadorId?: string | null,
     esPropuestaEstilista = false,
     notaEstilista?: string,
+    asesoriaId?: string,
+    visible = true,
   ): Promise<Outfit> {
+    const creador =
+      creadorId === null
+        ? null
+        : ({ id: creadorId || userId } as any);
+
     const outfit = this.outfitRepo.create({
       user: { id: userId } as any,
-      creador: creadorId ? ({ id: creadorId } as any) : ({ id: userId } as any),
+      creador,
       nombre: dto.nombre,
       descripcion: dto.descripcion,
       ocasion: dto.ocasion,
       temporada: dto.temporada,
       esPropuestaEstilista,
       notaEstilista,
+      asesoria: asesoriaId ? ({ id: asesoriaId } as any) : null,
+      visible,
     });
 
     const savedOutfit = await this.outfitRepo.save(outfit);
@@ -66,7 +75,7 @@ export class TypeOrmOutfitRepository {
 
   async findAllByUser(userId: string): Promise<Outfit[]> {
     return this.outfitRepo.find({
-      where: { user: { id: userId } },
+      where: { user: { id: userId }, visible: true },
       relations: {
         items: { prenda: true },
         productosRecomendados: { product: { photos: true } },
@@ -74,6 +83,28 @@ export class TypeOrmOutfitRepository {
       },
       order: { createdAt: 'DESC' },
     });
+  }
+
+  async findAllByAsesoria(asesoriaId: string): Promise<Outfit[]> {
+    return this.outfitRepo.find({
+      where: { asesoria: { id: asesoriaId } },
+      relations: {
+        items: { prenda: true },
+        productosRecomendados: { product: { photos: true } },
+        creador: true,
+      },
+      order: { createdAt: 'DESC' },
+    });
+  }
+
+  async findByIdInAsesoria(id: string, asesoriaId: string): Promise<Outfit | null> {
+    return this.outfitRepo.findOne({
+      where: { id, asesoria: { id: asesoriaId } },
+    });
+  }
+
+  async publicarPorAsesoria(asesoriaId: string): Promise<void> {
+    await this.outfitRepo.update({ asesoria: { id: asesoriaId } }, { visible: true });
   }
 
   async findById(id: string, userId?: string): Promise<Outfit | null> {

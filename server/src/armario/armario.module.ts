@@ -11,6 +11,7 @@ import { Outfit } from './outfits/dominio/entities/outfit.entity';
 import { OutfitItem } from './outfits/dominio/entities/outfit-item.entity';
 import { OutfitRecommendedProduct } from './outfits/dominio/entities/outfit-recommended-product.entity';
 import { Asesoria } from './asesoria/dominio/entities/asesoria.entity';
+import { AsesoriaMensaje } from './asesoria/dominio/entities/asesoria-mensaje.entity';
 
 export const ARMARIO_ENTITIES = [
   User,
@@ -19,6 +20,7 @@ export const ARMARIO_ENTITIES = [
   OutfitItem,
   OutfitRecommendedProduct,
   Asesoria,
+  AsesoriaMensaje,
 ];
 
 @Module({

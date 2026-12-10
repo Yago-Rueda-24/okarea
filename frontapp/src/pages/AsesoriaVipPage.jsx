@@ -1,5 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import FaqAccordion from '../components/asesoria/FaqAccordion';
+import AsesoriaDetalleModal from '../components/asesoria/AsesoriaDetalleModal';
+import AsesoriaActivaPanel from '../components/asesoria/AsesoriaActivaPanel';
+import HistorialAsesoriasList from '../components/asesoria/HistorialAsesoriasList';
 import {
   getDisponibilidadApi,
   createAsesoriaApi,
@@ -7,6 +10,8 @@ import {
   cancelarAsesoriaApi,
 } from '../api/asesoria';
 import { useAuth } from '../context/useAuth';
+
+const ESTADOS_ACTIVOS = ['SOLICITADA', 'ACEPTADA', 'EN_CURSO'];
 
 const HORARIOS_POR_DEFECTO = [
   { horaInicio: '09:00', horaFin: '10:00', disponible: true },
@@ -43,6 +48,8 @@ export default function AsesoriaVipPage() {
   const [successMessage, setSuccessMessage] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
 
+  const [detalleAsesoria, setDetalleAsesoria] = useState(null);
+
   // Cargar disponibilidad para la fecha seleccionada cuando cambia
   useEffect(() => {
     let ignore = false;
@@ -68,10 +75,13 @@ export default function AsesoriaVipPage() {
     };
   }, [selectedDate]);
 
-  // Cargar las asesorías del usuario cuando se autentica
+  // Cargar las asesorías del usuario cuando se autentica, y mantenerlas
+  // actualizadas mientras haya una activa (para reflejar aceptación/cierre)
   useEffect(() => {
+    if (!isAuthenticated) return undefined;
+
     let ignore = false;
-    if (isAuthenticated) {
+    const fetchOnce = () => {
       getMisAsesoriasApi()
         .then((data) => {
           if (!ignore) {
@@ -88,9 +98,13 @@ export default function AsesoriaVipPage() {
             setLoadingAsesorias(false);
           }
         });
-    }
+    };
+
+    fetchOnce();
+    const interval = setInterval(fetchOnce, 5000);
     return () => {
       ignore = true;
+      clearInterval(interval);
     };
   }, [isAuthenticated]);
 
@@ -194,6 +208,16 @@ export default function AsesoriaVipPage() {
 
   const selectedSlotObj = slots.find((s) => s.horaInicio === selectedHora);
 
+  const asesoriaActiva = useMemo(
+    () => misAsesorias.find((a) => ESTADOS_ACTIVOS.includes(a.estado)) || null,
+    [misAsesorias],
+  );
+
+  const historialAsesorias = useMemo(
+    () => misAsesorias.filter((a) => !ESTADOS_ACTIVOS.includes(a.estado)),
+    [misAsesorias],
+  );
+
   return (
     <div className="flex flex-col w-full px-gutter py-space-lg max-w-7xl mx-auto">
       {/* 1. Cabecera Editorial */}
@@ -278,7 +302,19 @@ export default function AsesoriaVipPage() {
         </div>
       )}
 
-      {/* 2. Sección Principal: Reserva de Asesoría */}
+      {/* 2. Asesoría activa: chat + conjuntos + cierre/cancelación */}
+      {asesoriaActiva && (
+        <AsesoriaActivaPanel
+          asesoria={asesoriaActiva}
+          onCancel={handleCancelarCita}
+          onUpdated={(data) =>
+            setMisAsesorias((prev) => prev.map((a) => (a.id === data.id ? data : a)))
+          }
+        />
+      )}
+
+      {/* 3. Sección Principal: Reserva de Asesoría (solo si no hay una activa) */}
+      {!asesoriaActiva && (
       <section className="mb-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
         {/* Formulario de Reserva (8 cols) */}
         <div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-space-lg lg:p-space-xl border border-surface-container-high/60 shadow-xs">
@@ -467,14 +503,14 @@ export default function AsesoriaVipPage() {
             </ul>
           </div>
 
-          {/* Mis Citas Concertadas */}
+          {/* Historial de Asesorías */}
           <div className="p-space-lg rounded-2xl bg-surface-container-lowest border border-surface-container-high/60 shadow-xs">
             <div className="flex items-center justify-between pb-space-xs mb-space-md border-b border-surface-container-high/40">
               <h3 className="font-title-lg text-title-lg text-on-surface font-semibold">
-                Mis Asesorías
+                Historial de Asesorías
               </h3>
               <span className="font-label-sm text-label-sm text-primary font-semibold">
-                {misAsesorias.length}
+                {historialAsesorias.length}
               </span>
             </div>
 
@@ -482,67 +518,50 @@ export default function AsesoriaVipPage() {
               <p className="text-body-sm font-body-sm text-on-surface-variant py-2">
                 Cargando tus citas...
               </p>
-            ) : misAsesorias.length === 0 ? (
+            ) : historialAsesorias.length === 0 ? (
               <p className="text-body-sm font-body-sm text-on-surface-variant py-2">
-                No tienes ninguna asesoría concertada todavía.
+                Todavía no tienes ninguna asesoría anterior.
               </p>
             ) : (
-              <div className="space-y-space-sm max-h-96 overflow-y-auto pr-1">
-                {misAsesorias.map((asesoria) => {
-                  const isCancelada = asesoria.estado === 'CANCELADA';
-                  return (
-                    <div
-                      key={asesoria.id}
-                      className={`p-space-sm rounded-xl border text-body-sm ${
-                        isCancelada
-                          ? 'bg-surface-container-low border-surface-container-high opacity-60'
-                          : 'bg-surface-container-lowest border-primary/30 shadow-2xs'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between font-semibold mb-1">
-                        <span className="text-on-surface">
-                          {asesoria.fecha} ({asesoria.horaInicio} - {asesoria.horaFin})
-                        </span>
-                        <span
-                          className={`font-label-sm text-label-sm px-2 py-0.5 rounded-full ${
-                            isCancelada
-                              ? 'bg-surface-container-highest text-outline'
-                              : 'bg-secondary-container text-on-secondary-container'
-                          }`}
-                        >
-                          {asesoria.estado}
-                        </span>
-                      </div>
-                      <p className="text-on-surface-variant text-body-xs line-clamp-2 mb-2 italic">
-                        &quot;{asesoria.motivo}&quot;
-                      </p>
-                      {!isCancelada && (
-                        <div className="flex justify-end">
-                          <button
-                            type="button"
-                            onClick={() => handleCancelarCita(asesoria.id)}
-                            className="text-error font-label-sm text-label-sm hover:underline flex items-center gap-1 cursor-pointer"
-                          >
-                            <span className="material-symbols-outlined text-[16px]">
-                              cancel
-                            </span>
-                            Cancelar
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              <HistorialAsesoriasList
+                asesorias={historialAsesorias}
+                onVerConversacion={setDetalleAsesoria}
+              />
             )}
           </div>
         </div>
       </section>
+      )}
+
+      {/* Historial, cuando hay una asesoría activa ocupando la sección principal */}
+      {asesoriaActiva && historialAsesorias.length > 0 && (
+        <section className="mb-space-xl p-space-lg rounded-2xl bg-surface-container-lowest border border-surface-container-high/60 shadow-xs">
+          <div className="flex items-center justify-between pb-space-xs mb-space-md border-b border-surface-container-high/40">
+            <h3 className="font-title-lg text-title-lg text-on-surface font-semibold">
+              Historial de Asesorías
+            </h3>
+            <span className="font-label-sm text-label-sm text-primary font-semibold">
+              {historialAsesorias.length}
+            </span>
+          </div>
+          <HistorialAsesoriasList
+            asesorias={historialAsesorias}
+            onVerConversacion={setDetalleAsesoria}
+          />
+        </section>
+      )}
 
       {/* 3. Preguntas Frecuentes */}
       <div className="mb-space-xl">
         <FaqAccordion />
       </div>
+
+      {detalleAsesoria && (
+        <AsesoriaDetalleModal
+          asesoria={detalleAsesoria}
+          onClose={() => setDetalleAsesoria(null)}
+        />
+      )}
     </div>
   );
 }

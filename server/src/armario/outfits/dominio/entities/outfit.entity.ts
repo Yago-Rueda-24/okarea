@@ -10,6 +10,7 @@ import {
 import { User } from '../../../users/dominio/entities/user.entity';
 import { OutfitItem } from './outfit-item.entity';
 import { OutfitRecommendedProduct } from './outfit-recommended-product.entity';
+import { Asesoria } from '../../../asesoria/dominio/entities/asesoria.entity';
 
 @Entity('armario_outfits')
 export class Outfit {
@@ -39,6 +40,12 @@ export class Outfit {
 
   @Column({ type: 'text', nullable: true })
   notaEstilista: string;
+
+  @ManyToOne(() => Asesoria, { nullable: true, onDelete: 'SET NULL' })
+  asesoria?: Asesoria | null;
+
+  @Column({ type: 'boolean', default: true })
+  visible: boolean;
 
   @OneToMany(() => OutfitItem, (item) => item.outfit, { cascade: true })
   items: OutfitItem[];

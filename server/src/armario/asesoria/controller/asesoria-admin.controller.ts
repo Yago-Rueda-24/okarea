@@ -1,19 +1,27 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
+  Post,
   UseGuards,
 } from '@nestjs/common';
 import { AdminOrStylistGuard } from '../../auth/guards/admin-or-stylist.guard';
 import { AsesoriaService } from '../dominio/services/asesoria.service';
 import { EstadoAsesoria } from '../dominio/enums/estado-asesoria.enum';
+import { OutfitsService } from '../../outfits/dominio/services/outfits.service';
+import { CreateOutfitDto } from '../../outfits/controller/dto/create-outfit.dto';
+import { CreateAsesoriaMensajeDto } from './dto/create-asesoria-mensaje.dto';
 
 @Controller('armario/asesoria/admin')
 @UseGuards(AdminOrStylistGuard)
 export class AsesoriaAdminController {
-  constructor(private readonly asesoriaService: AsesoriaService) {}
+  constructor(
+    private readonly asesoriaService: AsesoriaService,
+    private readonly outfitsService: OutfitsService,
+  ) {}
 
   @Get('solicitudes')
   obtenerTodasLasSolicitudes() {
@@ -42,5 +50,62 @@ export class AsesoriaAdminController {
     @Body('estado') estado: EstadoAsesoria,
   ) {
     return this.asesoriaService.actualizarEstadoAdmin(id, estado);
+  }
+
+  @Patch('solicitudes/:id/aceptar')
+  aceptar(@Param('id') id: string) {
+    return this.asesoriaService.aceptarAsesoria(id);
+  }
+
+  @Patch('solicitudes/:id/iniciar')
+  iniciar(@Param('id') id: string) {
+    return this.asesoriaService.iniciarAsesoria(id);
+  }
+
+  @Patch('solicitudes/:id/listo-para-cerrar')
+  marcarListoParaCerrar(@Param('id') id: string) {
+    return this.asesoriaService.marcarListoParaCerrar(id, 'asesor');
+  }
+
+  @Patch('solicitudes/:id/listo-para-cerrar/cancelar')
+  desmarcarListoParaCerrar(@Param('id') id: string) {
+    return this.asesoriaService.desmarcarListoParaCerrar(id, 'asesor');
+  }
+
+  @Get('solicitudes/:id/outfits')
+  async obtenerOutfitsDeAsesoria(@Param('id') id: string) {
+    return this.outfitsService.findAllByAsesoria(id);
+  }
+
+  @Post('solicitudes/:id/outfits')
+  async crearOutfitDeAsesoria(
+    @Param('id') id: string,
+    @Body() dto: CreateOutfitDto,
+  ) {
+    const asesoria = await this.asesoriaService.obtenerAsesoriaPorId(id);
+    return this.outfitsService.crearBorradorParaAsesoria(
+      asesoria.user?.id,
+      id,
+      dto,
+    );
+  }
+
+  @Delete('solicitudes/:id/outfits/:outfitId')
+  async eliminarOutfitDeAsesoria(
+    @Param('id') id: string,
+    @Param('outfitId') outfitId: string,
+  ) {
+    await this.outfitsService.removeBorradorDeAsesoria(outfitId, id);
+    return { success: true };
+  }
+
+  @Get('solicitudes/:id/mensajes')
+  listarMensajes(@Param('id') id: string) {
+    return this.asesoriaService.listarMensajes(id, 'asesor');
+  }
+
+  @Post('solicitudes/:id/mensajes')
+  enviarMensaje(@Param('id') id: string, @Body() dto: CreateAsesoriaMensajeDto) {
+    return this.asesoriaService.enviarMensaje(id, 'asesor', dto.contenido);
   }
 }

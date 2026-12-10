@@ -37,3 +37,44 @@ export async function cancelarAsesoriaApi(id) {
   const response = await apiClient.patch(`/armario/asesoria/${id}/cancelar`);
   return response.data;
 }
+
+/**
+ * Confirma que el cliente está de acuerdo en cerrar la asesoría
+ */
+export async function marcarListoParaCerrarApi(id) {
+  const response = await apiClient.patch(`/armario/asesoria/${id}/listo-para-cerrar`);
+  return response.data;
+}
+
+/**
+ * Deshace la confirmación de cierre del cliente
+ */
+export async function desmarcarListoParaCerrarApi(id) {
+  const response = await apiClient.patch(`/armario/asesoria/${id}/listo-para-cerrar/cancelar`);
+  return response.data;
+}
+
+/**
+ * Obtiene los mensajes del chat de una asesoría
+ */
+export async function getMensajesAsesoriaApi(id) {
+  const response = await apiClient.get(`/armario/asesoria/${id}/mensajes`);
+  return response.data;
+}
+
+/**
+ * Envía un mensaje en el chat de una asesoría
+ */
+export async function enviarMensajeAsesoriaApi(id, contenido) {
+  const response = await apiClient.post(`/armario/asesoria/${id}/mensajes`, { contenido });
+  return response.data;
+}
+
+/**
+ * Obtiene los conjuntos que el asesor está diseñando para esta asesoría
+ * (incluye borradores aún no publicados en el armario)
+ */
+export async function getOutfitsAsesoriaApi(id) {
+  const response = await apiClient.get(`/armario/asesoria/${id}/outfits`);
+  return response.data;
+}

@@ -1,14 +1,21 @@
 import {
+  BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { TypeOrmAsesoriaRepository } from '../../infraestructura/persistencia/typeorm-asesoria.repository';
+import { TypeOrmAsesoriaMensajeRepository } from '../../infraestructura/persistencia/typeorm-asesoria-mensaje.repository';
 import { CreateAsesoriaDto } from '../../controller/dto/create-asesoria.dto';
 import { Asesoria } from '../entities/asesoria.entity';
+import { AsesoriaMensaje } from '../entities/asesoria-mensaje.entity';
 import { EstadoAsesoria } from '../enums/estado-asesoria.enum';
 import { PrendasService } from '../../../prendas/dominio/services/prendas.service';
 import { Prenda } from '../../../prendas/dominio/entities/prenda.entity';
+import { OutfitsService } from '../../../outfits/dominio/services/outfits.service';
+
+export type RolAsesoria = 'cliente' | 'asesor';
 
 export interface FranjaDisponibilidad {
   horaInicio: string;
@@ -33,6 +40,8 @@ export class AsesoriaService {
   constructor(
     private readonly asesoriaRepo: TypeOrmAsesoriaRepository,
     private readonly prendasService: PrendasService,
+    private readonly mensajeRepo: TypeOrmAsesoriaMensajeRepository,
+    private readonly outfitsService: OutfitsService,
   ) {}
 
   calcularHoraFin(horaInicio: string): string {
@@ -61,6 +70,13 @@ export class AsesoriaService {
     userId: string,
     dto: CreateAsesoriaDto,
   ): Promise<Asesoria> {
+    const activa = await this.asesoriaRepo.findActivaByUser(userId);
+    if (activa) {
+      throw new ConflictException(
+        'Ya tienes una asesoría en curso. Debes cerrarla o cancelarla antes de solicitar otra.',
+      );
+    }
+
     const existente = await this.asesoriaRepo.findByFechaYHora(
       dto.fecha,
       dto.horaInicio,
@@ -122,5 +138,143 @@ export class AsesoriaService {
     const asesoria = await this.obtenerAsesoriaPorId(id);
     asesoria.estado = estado;
     return this.asesoriaRepo.save(asesoria);
+  }
+
+  async aceptarAsesoria(id: string): Promise<Asesoria> {
+    const asesoria = await this.obtenerAsesoriaPorId(id);
+    if (asesoria.estado !== EstadoAsesoria.SOLICITADA) {
+      throw new BadRequestException(
+        'Solo se puede aceptar una asesoría que esté en estado SOLICITADA.',
+      );
+    }
+    asesoria.estado = EstadoAsesoria.ACEPTADA;
+    return this.asesoriaRepo.save(asesoria);
+  }
+
+  async iniciarAsesoria(id: string): Promise<Asesoria> {
+    const asesoria = await this.obtenerAsesoriaPorId(id);
+    if (asesoria.estado === EstadoAsesoria.ACEPTADA) {
+      asesoria.estado = EstadoAsesoria.EN_CURSO;
+      return this.asesoriaRepo.save(asesoria);
+    }
+    return asesoria;
+  }
+
+  private verificarAsesoriaTrabajable(asesoria: Asesoria): void {
+    if (
+      asesoria.estado !== EstadoAsesoria.ACEPTADA &&
+      asesoria.estado !== EstadoAsesoria.EN_CURSO
+    ) {
+      throw new BadRequestException(
+        'La asesoría debe estar aceptada o en curso para realizar esta acción.',
+      );
+    }
+  }
+
+  async marcarListoParaCerrar(
+    id: string,
+    rol: RolAsesoria,
+    userId?: string,
+  ): Promise<Asesoria> {
+    const asesoria = await this.obtenerAsesoriaPorId(id);
+    if (rol === 'cliente' && asesoria.user?.id !== userId) {
+      throw new ForbiddenException('No puedes confirmar el cierre de una asesoría que no es tuya.');
+    }
+    this.verificarAsesoriaTrabajable(asesoria);
+
+    if (rol === 'cliente') {
+      asesoria.clienteListoParaCerrar = true;
+    } else {
+      asesoria.asesorListoParaCerrar = true;
+    }
+
+    if (asesoria.estado === EstadoAsesoria.ACEPTADA) {
+      asesoria.estado = EstadoAsesoria.EN_CURSO;
+    }
+
+    if (asesoria.clienteListoParaCerrar && asesoria.asesorListoParaCerrar) {
+      asesoria.estado = EstadoAsesoria.CERRADA;
+      asesoria.cerradaEn = new Date();
+      const cerrada = await this.asesoriaRepo.save(asesoria);
+      await this.outfitsService.publicarPorAsesoria(id);
+      return cerrada;
+    }
+
+    return this.asesoriaRepo.save(asesoria);
+  }
+
+  async desmarcarListoParaCerrar(
+    id: string,
+    rol: RolAsesoria,
+    userId?: string,
+  ): Promise<Asesoria> {
+    const asesoria = await this.obtenerAsesoriaPorId(id);
+    if (rol === 'cliente' && asesoria.user?.id !== userId) {
+      throw new ForbiddenException('No puedes modificar el cierre de una asesoría que no es tuya.');
+    }
+    this.verificarAsesoriaTrabajable(asesoria);
+
+    if (rol === 'cliente') {
+      asesoria.clienteListoParaCerrar = false;
+    } else {
+      asesoria.asesorListoParaCerrar = false;
+    }
+
+    return this.asesoriaRepo.save(asesoria);
+  }
+
+  async enviarMensaje(
+    asesoriaId: string,
+    rol: RolAsesoria,
+    contenido: string,
+    userId?: string,
+  ): Promise<AsesoriaMensaje> {
+    const asesoria = await this.obtenerAsesoriaPorId(asesoriaId);
+    if (rol === 'cliente' && asesoria.user?.id !== userId) {
+      throw new ForbiddenException('No puedes escribir en una asesoría que no es tuya.');
+    }
+    if (
+      asesoria.estado === EstadoAsesoria.CANCELADA ||
+      asesoria.estado === EstadoAsesoria.SOLICITADA
+    ) {
+      throw new BadRequestException(
+        'El chat solo está disponible mientras la asesoría está aceptada o en curso.',
+      );
+    }
+
+    const autorRol = rol === 'cliente' ? 'CLIENTE' : 'ASESOR';
+    return this.mensajeRepo.createAndSave(
+      asesoriaId,
+      autorRol,
+      contenido,
+      rol === 'cliente' ? userId : undefined,
+    );
+  }
+
+  async obtenerOutfitsDeAsesoria(asesoriaId: string, userId: string) {
+    const asesoria = await this.obtenerAsesoriaPorId(asesoriaId);
+    if (asesoria.user?.id !== userId) {
+      throw new ForbiddenException('No puedes ver los conjuntos de una asesoría que no es tuya.');
+    }
+    return this.outfitsService.findAllByAsesoria(asesoriaId);
+  }
+
+  async listarMensajes(
+    asesoriaId: string,
+    rol: RolAsesoria,
+    userId?: string,
+  ): Promise<AsesoriaMensaje[]> {
+    const asesoria = await this.obtenerAsesoriaPorId(asesoriaId);
+    if (rol === 'cliente' && asesoria.user?.id !== userId) {
+      throw new ForbiddenException('No puedes ver el chat de una asesoría que no es tuya.');
+    }
+
+    if (rol === 'cliente') {
+      await this.mensajeRepo.marcarLeidosPorCliente(asesoriaId);
+    } else {
+      await this.mensajeRepo.marcarLeidosPorAsesor(asesoriaId);
+    }
+
+    return this.mensajeRepo.findByAsesoria(asesoriaId);
   }
 }

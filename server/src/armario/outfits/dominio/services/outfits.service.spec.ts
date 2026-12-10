@@ -19,6 +19,8 @@ describe('OutfitsService', () => {
     temporada: 'Otoño/Invierno',
     esPropuestaEstilista: false,
     notaEstilista: '',
+    asesoria: null,
+    visible: true,
     items: [],
     productosRecomendados: [],
     createdAt: new Date(),
@@ -29,6 +31,9 @@ describe('OutfitsService', () => {
     repoMock = {
       createAndSave: jest.fn(),
       findAllByUser: jest.fn(),
+      findAllByAsesoria: jest.fn(),
+      findByIdInAsesoria: jest.fn(),
+      publicarPorAsesoria: jest.fn(),
       findById: jest.fn(),
       remove: jest.fn(),
     } as any;
@@ -66,8 +71,37 @@ describe('OutfitsService', () => {
         undefined,
         false,
         undefined,
+        undefined,
+        true,
       );
       expect(result).toEqual(mockOutfit);
+    });
+  });
+
+  describe('crearBorradorParaAsesoria', () => {
+    it('debe crear un outfit no visible ligado a la asesoría, sin creador identificado', async () => {
+      const dto: CreateOutfitDto = { nombre: 'Look propuesto' };
+      repoMock.createAndSave.mockResolvedValue(mockOutfit);
+
+      await service.crearBorradorParaAsesoria('cliente-1', 'asesoria-1', dto);
+
+      expect(repoMock.createAndSave).toHaveBeenCalledWith(
+        'cliente-1',
+        dto,
+        null,
+        true,
+        undefined,
+        'asesoria-1',
+        false,
+      );
+    });
+  });
+
+  describe('publicarPorAsesoria', () => {
+    it('debe delegar en el repositorio', async () => {
+      await service.publicarPorAsesoria('asesoria-1');
+
+      expect(repoMock.publicarPorAsesoria).toHaveBeenCalledWith('asesoria-1');
     });
   });
 

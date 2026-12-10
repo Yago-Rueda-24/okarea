@@ -13,7 +13,16 @@ import {
   CheckCircle2,
   XCircle,
   ChevronRight,
+  Handshake,
 } from 'lucide-react';
+import RealizarAsesoriaView from './RealizarAsesoriaView';
+
+export type EstadoSolicitudAsesoria =
+  | 'SOLICITADA'
+  | 'ACEPTADA'
+  | 'EN_CURSO'
+  | 'CERRADA'
+  | 'CANCELADA';
 
 export interface SolicitudAsesoria {
   id: string;
@@ -21,7 +30,9 @@ export interface SolicitudAsesoria {
   horaInicio: string;
   horaFin: string;
   motivo: string;
-  estado: 'CONFIRMADA' | 'CANCELADA' | 'PENDIENTE';
+  estado: EstadoSolicitudAsesoria;
+  clienteListoParaCerrar: boolean;
+  asesorListoParaCerrar: boolean;
   createdAt: string;
   updatedAt: string;
   user?: {
@@ -32,6 +43,22 @@ export interface SolicitudAsesoria {
     createdAt: string;
   };
 }
+
+const ESTADO_LABELS: Record<EstadoSolicitudAsesoria, string> = {
+  SOLICITADA: 'Solicitada',
+  ACEPTADA: 'Aceptada',
+  EN_CURSO: 'En curso',
+  CERRADA: 'Cerrada',
+  CANCELADA: 'Cancelada',
+};
+
+const ESTADO_BADGE_CLASSES: Record<EstadoSolicitudAsesoria, string> = {
+  SOLICITADA: 'bg-[#fff3cd] text-[#7a5b00]',
+  ACEPTADA: 'bg-[#d7e6f7] text-[#1b3f66]',
+  EN_CURSO: 'bg-[#e6d7f7] text-[#4a1b66]',
+  CERRADA: 'bg-[#d3e9cc] text-[#394b36]',
+  CANCELADA: 'bg-[#ffdad6] text-[#93000a]',
+};
 
 export interface PrendaItem {
   id: string;
@@ -53,8 +80,11 @@ export default function AsesoriaAdminView() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Filtros
-  const [statusFilter, setStatusFilter] = useState<'TODAS' | 'CONFIRMADA' | 'CANCELADA'>('TODAS');
+  const [statusFilter, setStatusFilter] = useState<'TODAS' | EstadoSolicitudAsesoria>('TODAS');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Pantalla de trabajo "Realizar asesoría"
+  const [workingOnId, setWorkingOnId] = useState<string | null>(null);
 
   // Detalle del armario del solicitante
   const [wardrobe, setWardrobe] = useState<PrendaItem[]>([]);
@@ -133,8 +163,8 @@ export default function AsesoriaAdminView() {
     }
   }, [selectedSolicitudId]);
 
-  // Actualizar estado de la solicitud
-  const handleCambiarEstado = async (id: string, nuevoEstado: 'CONFIRMADA' | 'CANCELADA') => {
+  // Cancelar / reactivar una solicitud (vía endpoint genérico de estado)
+  const handleCambiarEstado = async (id: string, nuevoEstado: 'CANCELADA' | 'SOLICITADA') => {
     setIsUpdatingStatus(true);
     try {
       const res = await fetch(
@@ -153,12 +183,29 @@ export default function AsesoriaAdminView() {
         throw new Error('No se pudo actualizar el estado de la asesoría.');
       }
 
-      // Actualizar en el estado local
       setSolicitudes((prev) =>
         prev.map((s) => (s.id === id ? { ...s, estado: nuevoEstado } : s)),
       );
     } catch (err: any) {
       alert(err.message || 'Error al actualizar estado.');
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
+
+  // Aceptar una solicitud (SOLICITADA -> ACEPTADA)
+  const handleAceptar = async (id: string) => {
+    setIsUpdatingStatus(true);
+    try {
+      const res = await fetch(
+        `${API_BASE_URL}/armario/asesoria/admin/solicitudes/${id}/aceptar`,
+        { method: 'PATCH', headers: { 'x-api-key': ADMIN_API_KEY } },
+      );
+      if (!res.ok) throw new Error('No se pudo aceptar la asesoría.');
+      const data: SolicitudAsesoria = await res.json();
+      setSolicitudes((prev) => prev.map((s) => (s.id === id ? data : s)));
+    } catch (err: any) {
+      alert(err.message || 'Error al aceptar la asesoría.');
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -197,6 +244,19 @@ export default function AsesoriaAdminView() {
     const set = new Set(wardrobe.map((p) => p.tipoPrenda).filter(Boolean));
     return ['all', ...Array.from(set)];
   }, [wardrobe]);
+
+  if (workingOnId) {
+    return (
+      <RealizarAsesoriaView
+        asesoriaId={workingOnId}
+        onBack={() => setWorkingOnId(null)}
+        onClosed={() => {
+          setWorkingOnId(null);
+          fetchSolicitudes();
+        }}
+      />
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
@@ -278,19 +338,21 @@ export default function AsesoriaAdminView() {
 
             {/* Píldoras de Filtro de Estado */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              {(['TODAS', 'CONFIRMADA', 'CANCELADA'] as const).map((st) => (
-                <button
-                  key={st}
-                  onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                    statusFilter === st
-                      ? 'bg-[#94452c] text-white shadow-2xs'
-                      : 'bg-[#faf2ee] text-[#55433e] hover:bg-[#eee7e3] border border-[#eee7e3]'
-                  }`}
-                >
-                  {st === 'TODAS' ? 'Todas' : st === 'CONFIRMADA' ? 'Confirmadas' : 'Canceladas'}
-                </button>
-              ))}
+              {(['TODAS', 'SOLICITADA', 'ACEPTADA', 'EN_CURSO', 'CERRADA', 'CANCELADA'] as const).map(
+                (st) => (
+                  <button
+                    key={st}
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      statusFilter === st
+                        ? 'bg-[#94452c] text-white shadow-2xs'
+                        : 'bg-[#faf2ee] text-[#55433e] hover:bg-[#eee7e3] border border-[#eee7e3]'
+                    }`}
+                  >
+                    {st === 'TODAS' ? 'Todas' : ESTADO_LABELS[st]}
+                  </button>
+                ),
+              )}
             </div>
           </div>
 
@@ -307,7 +369,6 @@ export default function AsesoriaAdminView() {
             ) : (
               filteredSolicitudes.map((solicitud) => {
                 const isSelected = selectedSolicitudId === solicitud.id;
-                const isCancelada = solicitud.estado === 'CANCELADA';
 
                 return (
                   <div
@@ -330,13 +391,9 @@ export default function AsesoriaAdminView() {
                       </div>
 
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
-                          isCancelada
-                            ? 'bg-[#ffdad6] text-[#93000a]'
-                            : 'bg-[#d3e9cc] text-[#394b36]'
-                        }`}
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${ESTADO_BADGE_CLASSES[solicitud.estado]}`}
                       >
-                        {solicitud.estado}
+                        {ESTADO_LABELS[solicitud.estado]}
                       </span>
                     </div>
 
@@ -400,27 +457,56 @@ export default function AsesoriaAdminView() {
                         {selectedSolicitud.horaInicio} - {selectedSolicitud.horaFin} (60 min)
                       </span>
                       <span>•</span>
-                      <span>Estado: <strong>{selectedSolicitud.estado}</strong></span>
+                      <span>
+                        Estado: <strong>{ESTADO_LABELS[selectedSolicitud.estado]}</strong>
+                      </span>
                     </div>
                   </div>
 
                   {/* Acciones de Estado */}
                   <div className="flex items-center gap-2">
-                    {selectedSolicitud.estado !== 'CANCELADA' ? (
+                    {selectedSolicitud.estado === 'SOLICITADA' && (
                       <button
                         type="button"
                         disabled={isUpdatingStatus}
-                        onClick={() => handleCambiarEstado(selectedSolicitud.id, 'CANCELADA')}
-                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-[#93000a] bg-[#ffdad6]/60 hover:bg-[#ffdad6] border border-[#ba1a1a]/30 transition-all cursor-pointer flex items-center gap-1.5"
+                        onClick={() => handleAceptar(selectedSolicitud.id)}
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-[#394b36] bg-[#d3e9cc] hover:bg-[#b8ccb1] border border-[#51634d]/30 transition-all cursor-pointer flex items-center gap-1.5"
                       >
-                        <XCircle className="w-3.5 h-3.5" />
-                        <span>Cancelar Cita</span>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Aceptar solicitud</span>
                       </button>
-                    ) : (
+                    )}
+
+                    {(selectedSolicitud.estado === 'ACEPTADA' ||
+                      selectedSolicitud.estado === 'EN_CURSO') && (
+                      <button
+                        type="button"
+                        onClick={() => setWorkingOnId(selectedSolicitud.id)}
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-white bg-primary hover:bg-[#7a3a24] transition-all cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Handshake className="w-3.5 h-3.5" />
+                        <span>Realizar asesoría</span>
+                      </button>
+                    )}
+
+                    {selectedSolicitud.estado !== 'CANCELADA' &&
+                      selectedSolicitud.estado !== 'CERRADA' && (
+                        <button
+                          type="button"
+                          disabled={isUpdatingStatus}
+                          onClick={() => handleCambiarEstado(selectedSolicitud.id, 'CANCELADA')}
+                          className="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-[#93000a] bg-[#ffdad6]/60 hover:bg-[#ffdad6] border border-[#ba1a1a]/30 transition-all cursor-pointer flex items-center gap-1.5"
+                        >
+                          <XCircle className="w-3.5 h-3.5" />
+                          <span>Cancelar Cita</span>
+                        </button>
+                      )}
+
+                    {selectedSolicitud.estado === 'CANCELADA' && (
                       <button
                         type="button"
                         disabled={isUpdatingStatus}
-                        onClick={() => handleCambiarEstado(selectedSolicitud.id, 'CONFIRMADA')}
+                        onClick={() => handleCambiarEstado(selectedSolicitud.id, 'SOLICITADA')}
                         className="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-[#394b36] bg-[#d3e9cc] hover:bg-[#b8ccb1] border border-[#51634d]/30 transition-all cursor-pointer flex items-center gap-1.5"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />

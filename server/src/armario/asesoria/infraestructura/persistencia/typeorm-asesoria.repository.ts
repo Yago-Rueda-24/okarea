@@ -36,6 +36,16 @@ export class TypeOrmAsesoriaRepository {
     });
   }
 
+  async findActivaByUser(userId: string): Promise<Asesoria | null> {
+    return this.asesoriaRepo.findOne({
+      where: [
+        { user: { id: userId }, estado: EstadoAsesoria.SOLICITADA },
+        { user: { id: userId }, estado: EstadoAsesoria.ACEPTADA },
+        { user: { id: userId }, estado: EstadoAsesoria.EN_CURSO },
+      ],
+    });
+  }
+
   async findById(id: string): Promise<Asesoria | null> {
     return this.asesoriaRepo.findOne({
       where: { id },
@@ -60,7 +70,7 @@ export class TypeOrmAsesoriaRepository {
       horaInicio: data.horaInicio,
       horaFin: data.horaFin,
       motivo: data.motivo,
-      estado: EstadoAsesoria.CONFIRMADA,
+      estado: EstadoAsesoria.SOLICITADA,
     });
     return this.asesoriaRepo.save(asesoria);
   }

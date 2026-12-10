@@ -13,6 +13,7 @@ import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 import { User } from '../../users/dominio/entities/user.entity';
 import { AsesoriaService } from '../dominio/services/asesoria.service';
 import { CreateAsesoriaDto } from './dto/create-asesoria.dto';
+import { CreateAsesoriaMensajeDto } from './dto/create-asesoria-mensaje.dto';
 
 @Controller('armario/asesoria')
 @UseGuards(JwtAuthGuard)
@@ -37,5 +38,34 @@ export class AsesoriaController {
   @Patch(':id/cancelar')
   cancelar(@CurrentUser() user: User, @Param('id') id: string) {
     return this.asesoriaService.cancelarAsesoria(id, user.id);
+  }
+
+  @Patch(':id/listo-para-cerrar')
+  marcarListoParaCerrar(@CurrentUser() user: User, @Param('id') id: string) {
+    return this.asesoriaService.marcarListoParaCerrar(id, 'cliente', user.id);
+  }
+
+  @Patch(':id/listo-para-cerrar/cancelar')
+  desmarcarListoParaCerrar(@CurrentUser() user: User, @Param('id') id: string) {
+    return this.asesoriaService.desmarcarListoParaCerrar(id, 'cliente', user.id);
+  }
+
+  @Get(':id/outfits')
+  obtenerOutfits(@CurrentUser() user: User, @Param('id') id: string) {
+    return this.asesoriaService.obtenerOutfitsDeAsesoria(id, user.id);
+  }
+
+  @Get(':id/mensajes')
+  listarMensajes(@CurrentUser() user: User, @Param('id') id: string) {
+    return this.asesoriaService.listarMensajes(id, 'cliente', user.id);
+  }
+
+  @Post(':id/mensajes')
+  enviarMensaje(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+    @Body() dto: CreateAsesoriaMensajeDto,
+  ) {
+    return this.asesoriaService.enviarMensaje(id, 'cliente', dto.contenido, user.id);
   }
 }

@@ -29,8 +29,17 @@ export class Asesoria {
   @Column({ type: 'text' })
   motivo: string;
 
-  @Column({ type: 'varchar', default: EstadoAsesoria.CONFIRMADA })
+  @Column({ type: 'varchar', default: EstadoAsesoria.SOLICITADA })
   estado: EstadoAsesoria;
+
+  @Column({ type: 'boolean', default: false })
+  clienteListoParaCerrar: boolean;
+
+  @Column({ type: 'boolean', default: false })
+  asesorListoParaCerrar: boolean;
+
+  @Column({ type: 'timestamp', nullable: true })
+  cerradaEn: Date | null;
 
   @CreateDateColumn()
   createdAt: Date;

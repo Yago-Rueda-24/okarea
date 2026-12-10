@@ -11,9 +11,11 @@ export class OutfitsService {
   async create(
     userId: string,
     dto: CreateOutfitDto,
-    creadorId?: string,
+    creadorId?: string | null,
     esPropuestaEstilista = false,
     notaEstilista?: string,
+    asesoriaId?: string,
+    visible = true,
   ): Promise<Outfit> {
     return this.outfitRepository.createAndSave(
       userId,
@@ -21,11 +23,37 @@ export class OutfitsService {
       creadorId,
       esPropuestaEstilista,
       notaEstilista,
+      asesoriaId,
+      visible,
     );
+  }
+
+  async crearBorradorParaAsesoria(
+    userId: string,
+    asesoriaId: string,
+    dto: CreateOutfitDto,
+  ): Promise<Outfit> {
+    return this.create(userId, dto, null, true, dto.notaEstilista, asesoriaId, false);
   }
 
   async findAllByUser(userId: string): Promise<Outfit[]> {
     return this.outfitRepository.findAllByUser(userId);
+  }
+
+  async findAllByAsesoria(asesoriaId: string): Promise<Outfit[]> {
+    return this.outfitRepository.findAllByAsesoria(asesoriaId);
+  }
+
+  async removeBorradorDeAsesoria(id: string, asesoriaId: string): Promise<void> {
+    const outfit = await this.outfitRepository.findByIdInAsesoria(id, asesoriaId);
+    if (!outfit) {
+      throw new OutfitNotFoundException(id);
+    }
+    await this.outfitRepository.remove(outfit);
+  }
+
+  async publicarPorAsesoria(asesoriaId: string): Promise<void> {
+    await this.outfitRepository.publicarPorAsesoria(asesoriaId);
   }
 
   async findOne(id: string, userId?: string): Promise<Outfit> {

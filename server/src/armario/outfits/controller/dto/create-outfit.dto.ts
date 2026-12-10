@@ -44,4 +44,8 @@ export class CreateOutfitDto {
   @IsArray()
   @IsOptional()
   productosRecomendados?: CreateOutfitRecommendedProductDto[];
+
+  @IsString()
+  @IsOptional()
+  notaEstilista?: string;
 }
