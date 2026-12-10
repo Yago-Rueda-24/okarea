@@ -11,7 +11,7 @@ export default function PlaceholderPage({ title, description, icon }) {
         </div>
 
         <span className="font-label-sm text-primary uppercase tracking-widest font-semibold mb-1">
-          Vestiaire Studio • Próximamente
+          Ok Area • Próximamente
         </span>
         <h1 className="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-2">
           {title}

@@ -37,7 +37,7 @@ export default function Header({ onOpenNewPrenda }) {
         <div className="flex items-center gap-space-lg">
           <Link to="/prendas" className="flex items-center gap-space-sm group">
             <img
-              alt="Vestiaire Studio Logo"
+              alt="Ok Area Logo"
               className="h-8 w-auto object-contain"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjDu8Gqp35JVlf2Oi2DDtDg_dhgMT-oJOTdoAx-aV6sDZX86QP5A7dg80GhlfBukp_BsXJcbbngXF0riWzECRT6PFlqHS3zHccNvziEnjjkV1LGs8de4x_ICDGmvQc99CHpANFj7iU9AP5QFA7k11ZX4Q0xxK_g_NhxWDTBXyL3ZmUeCDql5lzOw1_IfRhEejep5V3dcat7uVTq8owXmrocAfydv9LQg30lszqTvM"
             />
@@ -124,7 +124,7 @@ export default function Header({ onOpenNewPrenda }) {
                     <span className="material-symbols-outlined text-lg text-outline">
                       info
                     </span>
-                    <span>Conocer Vestiaire Studio</span>
+                    <span>Conocer Ok Area</span>
                   </Link>
                 </div>
 

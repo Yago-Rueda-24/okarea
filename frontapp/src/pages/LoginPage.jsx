@@ -93,7 +93,7 @@ export default function LoginPage() {
           </span>
           <Link to="/welcome">
             <h1 className="font-headline-lg text-headline-lg text-on-surface mt-space-xs tracking-tight hover:text-primary transition-colors">
-              Vestiaire Studio
+              Ok Area
             </h1>
           </Link>
 
@@ -101,11 +101,10 @@ export default function LoginPage() {
           <div className="mt-space-md bg-surface-container-low p-1 rounded-full flex items-center shadow-inner relative max-w-xs w-full">
             <button
               onClick={() => setMode('login')}
-              className={`flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 text-center cursor-pointer ${
-                isLogin
-                  ? 'bg-inverse-surface text-inverse-on-surface shadow-sm font-semibold'
-                  : 'text-on-surface-variant hover:text-on-surface'
-              }`}
+              className={`flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 text-center cursor-pointer ${isLogin
+                ? 'bg-inverse-surface text-inverse-on-surface shadow-sm font-semibold'
+                : 'text-on-surface-variant hover:text-on-surface'
+                }`}
               id="tab-login"
               type="button"
             >
@@ -113,11 +112,10 @@ export default function LoginPage() {
             </button>
             <button
               onClick={() => setMode('register')}
-              className={`flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 text-center cursor-pointer ${
-                !isLogin
-                  ? 'bg-inverse-surface text-inverse-on-surface shadow-sm font-semibold'
-                  : 'text-on-surface-variant hover:text-on-surface'
-              }`}
+              className={`flex-1 py-2 rounded-full font-label-md text-label-md transition-all duration-300 text-center cursor-pointer ${!isLogin
+                ? 'bg-inverse-surface text-inverse-on-surface shadow-sm font-semibold'
+                : 'text-on-surface-variant hover:text-on-surface'
+                }`}
               id="tab-register"
               type="button"
             >
@@ -129,7 +127,7 @@ export default function LoginPage() {
         {/* Main Split Canvas Card */}
         <div className="w-full bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
           {/* Left Column: Editorial Atmospheric Retrospective */}
-          <div className="lg:col-span-5 relative bg-surface-container-high flex flex-col justify-between p-space-lg lg:p-margin overflow-hidden">
+          <div className="lg:col-span-5 relative bg-surface-container-high flex flex-col justify-end p-space-lg lg:p-margin overflow-hidden">
             {/* Background Ambient Image with Soft Editorial Scrim */}
             <div
               className="absolute inset-0 bg-cover bg-center transition-all duration-700 opacity-90 scale-105"
@@ -140,71 +138,11 @@ export default function LoginPage() {
             ></div>
             <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/40 to-transparent"></div>
 
-            {/* Top Tag */}
-            <div className="relative z-10 flex items-center space-x-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-primary-fixed"></span>
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-inverse-on-surface/90 font-medium">
-                Edición Privada • N° 04
-              </span>
-            </div>
-
-            {/* Center & Bottom Editorial Content */}
-            <div className="relative z-10 text-inverse-on-surface mt-space-xl">
-              <span className="material-symbols-outlined text-primary-fixed text-3xl mb-space-sm opacity-80 block">
-                format_quote
-              </span>
-              <blockquote className="font-headline-md text-headline-md text-inverse-on-surface leading-snug tracking-tight mb-space-md font-serif italic">
+            {/* Bottom Editorial Content */}
+            <div className="relative z-10 text-inverse-on-surface mt-auto">
+              <blockquote className="font-headline-md text-headline-md text-inverse-on-surface leading-snug tracking-tight font-serif italic">
                 “Un armario ordenado es la expresión más pura de serenidad y estilo personal.”
               </blockquote>
-              <p className="font-body-sm text-body-sm text-surface-variant mb-space-lg tracking-wide">
-                Curaduría textil de archivo, indumentaria de colección y estilismo satorial con
-                discreción absoluta.
-              </p>
-
-              {/* Privileges Matrix */}
-              <div className="space-y-3 pt-space-sm">
-                <div className="flex items-center space-x-3 bg-surface-dim/20 backdrop-blur-md rounded-lg p-2.5">
-                  <span className="material-symbols-outlined text-primary-fixed text-lg">
-                    enhanced_encryption
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-label-md text-label-md text-inverse-on-surface truncate font-semibold">
-                      Cifrado de Colección
-                    </p>
-                    <p className="font-body-sm text-body-sm text-surface-variant truncate">
-                      Bóveda digital sellada para piezas de alto valor
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 bg-surface-dim/20 backdrop-blur-md rounded-lg p-2.5">
-                  <span className="material-symbols-outlined text-primary-fixed text-lg">
-                    person_pin
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-label-md text-label-md text-inverse-on-surface truncate font-semibold">
-                      Atelier Concierge Directo
-                    </p>
-                    <p className="font-body-sm text-body-sm text-surface-variant truncate">
-                      Intercambio fluido con su asesor sartorial
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 bg-surface-dim/20 backdrop-blur-md rounded-lg p-2.5">
-                  <span className="material-symbols-outlined text-primary-fixed text-lg">
-                    auto_awesome
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-label-md text-label-md text-inverse-on-surface truncate font-semibold">
-                      Predictor de Composición
-                    </p>
-                    <p className="font-body-sm text-body-sm text-surface-variant truncate">
-                      Sinergia estilística entre estaciones y siluetas
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -223,7 +161,7 @@ export default function LoginPage() {
                 </div>
                 <h2 className="font-headline-lg text-headline-lg text-on-surface" id="form-heading">
                   {isLogin
-                    ? 'Bienvenido de nuevo a su Atelier'
+                    ? 'Bienvenido de nuevo'
                     : 'Solicite su Acceso Privado'}
                 </h2>
                 <p
@@ -443,7 +381,7 @@ export default function LoginPage() {
                         />
                         <span className="font-body-sm text-body-sm text-on-surface-variant select-none">
                           Acepto los estatutos y normativas de confidencialidad del Club Privado
-                          Vestiaire Studio.
+                          Ok Area.
                         </span>
                       </label>
                     </div>
@@ -483,7 +421,7 @@ export default function LoginPage() {
               <p className="font-body-md text-body-md text-on-surface-variant">
                 <span>
                   {isLogin
-                    ? '¿Aún no posee un archivo en Vestiaire Studio?'
+                    ? '¿Aún no posee un archivo en Ok Area?'
                     : '¿Ya dispone de un archivo personal activo?'}
                 </span>
                 <button

@@ -23,19 +23,16 @@ export default function WelcomePage() {
                 <div className="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container text-primary">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
                   <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-medium">
-                    Le Salon Privé • Archivo &amp; Estilismo Digital
+                    Estilismo Digital
                   </span>
                 </div>
 
                 <h1 className="font-display-lg text-display-lg text-on-surface tracking-tight leading-[1.08]">
-                  El arte de vestir con <span className="italic font-normal text-primary">intención</span>,
-                  curaduría y consciencia.
+                  El arte de  <span className="italic font-normal text-primary">optimizar</span> tu armario
                 </h1>
 
                 <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                  Digitalice su guardarropa de autor, descubra armonías cromáticas de precisión
-                  milimétrica y concierte sesiones privadas con nuestros archivistas textiles y
-                  estilistas de atelier en París y Madrid.
+                  Digitaliza tu armario y descubre multiples combinaciones con todo lo que ya tienes , y lo mejor de todo, sin moverte de casa.
                 </p>
 
                 {/* CTA Action Group */}
@@ -107,18 +104,8 @@ export default function WelcomePage() {
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTm9yXS932iqM3J9cjiFiGp1U4abVbq7R3YpL6Q0kej7vF9hr9C5Wm8MVsghGkFSP8PQBjH8OFB4NLgMJUbYqokdx47g_C0tqtXJDK6C3c0Nr7vkyT7eSLvwSyJxMSGSKRxIfxsgQ4P0W7sbh7I-AxWwIgtdI7GTvP65PIW2_LAqr2GqRPjsK3zVXn8ghEsjAM5elJRZ1ZjXKKIyCk9AHqm7JTyZoCyT9Jpw6kr90"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 via-transparent to-transparent"></div>
-                      {/* Floating Metric Tag */}
-                      <div className="absolute top-4 left-4 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-sm">
-                        <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">
-                          Pieza No. 042 • Trench Bottega
-                        </span>
-                      </div>
                       <div className="absolute bottom-4 left-4 right-4 text-inverse-on-surface">
-                        <p className="font-title-lg text-title-lg leading-tight font-semibold">
-                          Gabardina Lino &amp; Seda Cruda
-                        </p>
                         <div className="flex items-center justify-between mt-1 text-surface-container-high font-body-sm text-body-sm">
-                          <span>Adquisición SS23</span>
                           <span className="text-secondary-container font-semibold">94% Armonía</span>
                         </div>
                       </div>
@@ -134,11 +121,6 @@ export default function WelcomePage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKm--NHMEm0ET3Hd6GTJNoD_sAdivQ0BsLtL97fGOe06vCUOOcnGIHBdXLt7NQk7xOwCYRFViTGTqtkxBKOq_8SMIqiCa55YR8bI0zQeB__R5PotdUWvukKG9y5x-9kpVf8EYM-HbfSu7zaAphRAsKByC-O3uDrh3q4KULIk9Po68_CwujPyxn2vRKAFQvMQHdcXM71E4eClfrfAJddXiUCS-HQftPCagiUXFft7g"
                       />
-                      <div className="absolute bottom-3 left-3 bg-surface-container/90 px-3 py-1 rounded-lg">
-                        <p className="font-label-sm text-label-sm text-on-surface font-medium">
-                          Bolsa Totême Piel Tostada
-                        </p>
-                      </div>
                     </div>
 
                     {/* Bottom Live Moodboard Layer */}
@@ -164,21 +146,6 @@ export default function WelcomePage() {
                     </div>
                   </div>
                 </div>
-
-                {/* Overlapping Archival Card */}
-                <div className="hidden sm:flex absolute -bottom-6 -left-8 bg-surface-container-lowest p-space-md rounded-xl shadow-xl items-center gap-space-md max-w-xs z-20">
-                  <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
-                    <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
-                  </div>
-                  <div>
-                    <p className="font-title-md text-title-md text-on-surface leading-tight">
-                      Índice de Versatilidad
-                    </p>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      4.8 / 5.0 en rotación de cápsula
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
           </section>
@@ -187,9 +154,6 @@ export default function WelcomePage() {
           <section className="w-full px-gutter lg:px-margin py-space-xl" id="pilares">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
               <div>
-                <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">
-                  Metodología de Haute Curaduría
-                </span>
                 <h2 className="font-headline-xl text-headline-xl text-on-surface mt-1">
                   Los Tres Pilares del Atelier
                 </h2>
@@ -213,9 +177,6 @@ export default function WelcomePage() {
                   <span className="absolute top-4 left-4 bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
                     01
                   </span>
-                  <div className="absolute bottom-3 right-3 bg-surface/90 px-3 py-1 rounded-md text-on-surface font-label-sm text-label-sm">
-                    Inventario &amp; CPW
-                  </div>
                 </div>
                 <div className="p-space-lg flex-1 flex flex-col justify-between">
                   <div>
@@ -223,9 +184,7 @@ export default function WelcomePage() {
                       Mi Armario Digital
                     </h3>
                     <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                      Catalogación fotográfica profesional en alta resolución, trazabilidad de
-                      procedencia, fichas técnicas de cuidado textil y cálculo en tiempo real del
-                      coste por puesta amortizado.
+                      Aporta fotografias de cada una de tus prendas para digitalizarlas en nuestro sistemas.
                     </p>
                   </div>
                   <div className="pt-space-md mt-space-md flex items-center justify-between border-t border-surface-container-high/40">
@@ -254,19 +213,14 @@ export default function WelcomePage() {
                   <span className="absolute top-4 left-4 bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
                     02
                   </span>
-                  <div className="absolute bottom-3 right-3 bg-surface/90 px-3 py-1 rounded-md text-on-surface font-label-sm text-label-sm">
-                    Colorimetría &amp; Canvas
-                  </div>
                 </div>
                 <div className="p-space-lg flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-2">
-                      Lookbook &amp; Canvas
+                      Constructor de Outfits
                     </h3>
                     <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                      Constructor de outfits interactivo por capas con motor de validación cromática
-                      instantánea. Agende sus propuestas para viajes, compromisos sociales o semanas
-                      ejecutivas de alta visibilidad.
+                      Construye outfits a tu gusto con todo el material fotográfico aportado.
                     </p>
                   </div>
                   <div className="pt-space-md mt-space-md flex items-center justify-between border-t border-surface-container-high/40">
@@ -295,19 +249,14 @@ export default function WelcomePage() {
                   <span className="absolute top-4 left-4 bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
                     03
                   </span>
-                  <div className="absolute bottom-3 right-3 bg-surface/90 px-3 py-1 rounded-md text-on-surface font-label-sm text-label-sm">
-                    Atelier 1 a 1
-                  </div>
                 </div>
                 <div className="p-space-lg flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-headline-md text-headline-md text-on-surface mb-2">
-                      Consultoría Residencial
+                      Asesoría Personalizada
                     </h3>
                     <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                      Sesiones privadas 1 a 1 por videollamada cifrada con historiadores de moda,
-                      estilistas editoriales y curadores. Reciba un dossier semestral personalizado
-                      con prescripción de compras estratégicas.
+                      Solicita asesorias personalizadas para que un estilista pueda ayudarte con tus prendas y outfits.
                     </p>
                   </div>
                   <div className="pt-space-md mt-space-md flex items-center justify-between border-t border-surface-container-high/40">
@@ -420,27 +369,8 @@ export default function WelcomePage() {
                   </span>
                   <div className="relative z-10 pt-4">
                     <blockquote className="font-headline-md text-headline-md text-on-surface font-serif leading-relaxed italic">
-                      &quot;El guardarropa moderno debe respirar como una galería privada: curada con
-                      devoción, desprovista de ruido y dispuesta a contar la historia más auténtica de
-                      quien la habita.&quot;
+                      &quot;Me ha ayudado a simplificar mi día en algo que para mí era un quebradero de cabeza.&quot;
                     </blockquote>
-                    <div className="mt-space-lg flex items-center gap-space-md">
-                      <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm bg-surface-container">
-                        <img
-                          alt="Éléonore de Saint-Germain portrait"
-                          className="w-full h-full object-cover"
-                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgdb8NCxXkP6Yez8xw--towNN0Aw9xaN51vaaQuTQwRRGlZ4flupXdnlc4HQJ9Bf79GZgdFPY5xCNaaE0qAp4vGHZFAhQoSQT9-RcpX5j2Iac5rFl0ADQFPZ7xsggAbZGMAZSEWpXNAA1-AAYYOusgfX1KjyWjU0qOIChbzC-qZUWkfHrGVkWZOHFAwxOEUIRAQDH9EICgb9gtItlh1RHYx5e2EV87sloDPHVea_4"
-                        />
-                      </div>
-                      <div>
-                        <p className="font-title-md text-title-md text-on-surface">
-                          Éléonore de Saint-Germain
-                        </p>
-                        <p className="font-body-sm text-body-sm text-primary uppercase tracking-widest font-medium">
-                          Dirección Creativa • Vestiaire Studio París
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -459,7 +389,7 @@ export default function WelcomePage() {
                   Membresía por Selección
                 </span>
                 <h2 className="font-display-lg text-display-lg font-serif text-inverse-on-surface leading-tight">
-                  Inicie su membresía privada en Vestiaire Studio.
+                  Inicie su membresía en Ok Area.
                 </h2>
                 <p className="font-body-lg text-body-lg text-surface-variant max-w-xl">
                   Admisión sujeta a cupos mensuales para garantizar una atención minuciosa y

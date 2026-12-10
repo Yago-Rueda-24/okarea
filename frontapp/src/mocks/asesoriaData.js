@@ -15,7 +15,7 @@ export const FAQ_ITEMS_MOCK = [
     id: 'faq-3',
     question: '¿Qué debo preparar antes de la sesión?',
     answer:
-      'Es conveniente tener digitalizadas sus prendas en el armario de Vestiaire Studio o tener a mano las piezas o dudas que desee consultar, así como haber especificado con claridad en el formulario qué objetivos busca alcanzar.',
+      'Es conveniente tener digitalizadas sus prendas en el armario de Ok Area o tener a mano las piezas o dudas que desee consultar, así como haber especificado con claridad en el formulario qué objetivos busca alcanzar.',
   },
   {
     id: 'faq-4',

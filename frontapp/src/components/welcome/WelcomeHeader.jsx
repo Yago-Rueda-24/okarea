@@ -6,7 +6,7 @@ export default function WelcomeHeader() {
       <div className="h-20 w-full px-gutter lg:px-margin flex items-center justify-between">
         <Link to="/welcome" className="flex items-center gap-space-sm">
           <span className="font-headline-md text-headline-md tracking-tight text-on-surface">
-            Vestiaire Studio
+            Ok Area
           </span>
         </Link>
 
