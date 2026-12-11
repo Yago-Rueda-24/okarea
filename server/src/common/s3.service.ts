@@ -8,6 +8,7 @@ import {
   DeleteObjectCommand,
   PutBucketPolicyCommand,
 } from '@aws-sdk/client-s3';
+import { isConvertibleImage, toWebp } from './image-convert';
 
 @Injectable()
 export class S3Service implements OnModuleInit {
@@ -76,15 +77,29 @@ export class S3Service implements OnModuleInit {
   }
 
   async uploadFile(file: Express.Multer.File, keyPrefix = 'photos'): Promise<{ s3Key: string; url: string }> {
-    const fileExtension = file.originalname.split('.').pop();
+    let body: Buffer = file.buffer;
+    let contentType = file.mimetype;
+    let fileExtension = file.originalname.split('.').pop();
+
+    if (isConvertibleImage(file.mimetype)) {
+      try {
+        body = await toWebp(file.buffer);
+        contentType = 'image/webp';
+        fileExtension = 'webp';
+      } catch (error) {
+        this.logger.warn(`No se pudo convertir a WebP, se sube el original: ${(error as Error).message}`);
+      }
+    }
+
     const uniqueName = `${keyPrefix}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExtension}`;
 
     await this.s3Client.send(
       new PutObjectCommand({
         Bucket: this.bucketName,
         Key: uniqueName,
-        Body: file.buffer,
-        ContentType: file.mimetype,
+        Body: body,
+        ContentType: contentType,
+        CacheControl: 'public, max-age=31536000, immutable',
       }),
     );
 
