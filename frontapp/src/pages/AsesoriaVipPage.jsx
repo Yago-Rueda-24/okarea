@@ -229,28 +229,12 @@ export default function AsesoriaVipPage() {
               <span className="inline-block w-6 h-[1px] bg-primary"></span>
               <span>SALON PRIVÉ • ATELIER OKAREA</span>
             </div>
-            <h1 className="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-space-sm font-headline-lg">
+            <h1 className="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-space-sm font-headline-lg text-primary">
               Asesoría VIP Personalizada
             </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
-              Sesiones privadas y exclusivas de 1 hora dedicadas a la curaduría de tu armario,
-              colorimetría, revisión de looks y preparación de ocasiones especiales. Reserva tu
-              franja horaria en tiempo real.
+            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed text-primary/90">
+              Concierta tu asesoria para recibir atención personalizada de nuestro equipo de estilismo digital. Podrás conversar con el asesor y el revisará tu armario digitalizado, proponiendo combinaciones y recomendaciones de estilo.
             </p>
-          </div>
-
-          <div className="flex items-center gap-space-sm self-start lg:self-auto bg-surface-container-lowest/90 backdrop-blur-sm px-space-md py-space-sm rounded-xl border border-surface-container-high/60 shadow-xs">
-            <span className="material-symbols-outlined text-primary text-[24px]">
-              event_available
-            </span>
-            <div className="flex flex-col">
-              <span className="font-label-md text-label-md text-on-surface font-semibold">
-                Franja Exclusiva de 1 Hora
-              </span>
-              <span className="font-body-sm text-body-sm text-outline">
-                Garantía de disponibilidad única
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -472,36 +456,6 @@ export default function AsesoriaVipPage() {
 
         {/* Panel Resumen & Mis Citas (4 cols) */}
         <div className="lg:col-span-4 space-y-space-lg">
-          {/* Tarjeta de Garantía y Formato */}
-          <div className="p-space-lg rounded-2xl bg-surface-container-low border border-surface-container-high/60 shadow-xs">
-            <div className="flex items-center gap-space-xs text-primary font-label-sm uppercase tracking-wider font-semibold mb-space-xs">
-              <span className="material-symbols-outlined text-[18px]">verified</span>
-              <span>Compromiso Atelier</span>
-            </div>
-            <h3 className="font-title-lg text-title-lg text-on-surface font-semibold mb-space-xs">
-              Formato de la Sesión
-            </h3>
-            <ul className="space-y-space-sm text-body-sm font-body-sm text-on-surface-variant">
-              <li className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">
-                  schedule
-                </span>
-                <span>Duración exacta de 60 minutos reservados en exclusiva para ti.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">
-                  check_box
-                </span>
-                <span>Sin solapamientos: la agenda se bloquea en cuanto confirmas tu cita.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">
-                  menu_book
-                </span>
-                <span>Análisis sobre las prendas digitalizadas en tu armario.</span>
-              </li>
-            </ul>
-          </div>
 
           {/* Historial de Asesorías */}
           <div className="p-space-lg rounded-2xl bg-surface-container-lowest border border-surface-container-high/60 shadow-xs">

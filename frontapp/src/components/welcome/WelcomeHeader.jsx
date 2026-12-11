@@ -4,10 +4,17 @@ export default function WelcomeHeader() {
   return (
     <header className="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
       <div className="h-20 w-full px-gutter lg:px-margin flex items-center justify-between">
-        <Link to="/welcome" className="flex items-center gap-space-sm">
-          <span className="font-headline-md text-headline-md tracking-tight text-on-surface">
-            Ok Area
+        <Link to="/welcome" className="flex flex-col items-center gap-space-sm">
+          <span className="font-headline-md text-headline-md tracking-tight font-color" style={{ color: '#863022' }}>
+            OKAREA
           </span>
+          {/* Subtitle Badge */}
+                <div className="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container text-primary">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                  <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-medium">
+                    Estilismo Digital
+                  </span>
+                </div>
         </Link>
 
         <div className="flex items-center gap-space-lg">

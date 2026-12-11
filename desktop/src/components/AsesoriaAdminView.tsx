@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { API_BASE_URL, ADMIN_API_KEY } from '../config/api';
+import { formatImageUrl } from '../utils/image';
 import {
   Calendar,
   Clock,
@@ -619,8 +620,10 @@ export default function AsesoriaAdminView() {
                         <div className="w-full aspect-square rounded-lg overflow-hidden bg-white mb-2 relative">
                           {prenda.fotoUrl ? (
                             <img
-                              src={prenda.fotoUrl}
+                              src={formatImageUrl(prenda.fotoUrl)}
                               alt={prenda.nombre}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src =

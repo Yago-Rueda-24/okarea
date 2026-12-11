@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { API_BASE_URL, ADMIN_API_KEY } from '../config/api';
+import { formatImageUrl } from '../utils/image';
 import {
   ArrowLeft,
   Shirt,
@@ -360,7 +361,13 @@ export default function RealizarAsesoriaView({
                   title={p.nombre}
                 >
                   {p.fotoUrl ? (
-                    <img src={p.fotoUrl} alt={p.nombre} className="w-full h-full object-cover" />
+                    <img
+                      src={formatImageUrl(p.fotoUrl)}
+                      alt={p.nombre}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-[#88726c]">
                       <Shirt className="w-5 h-5 opacity-40" />
@@ -447,7 +454,13 @@ export default function RealizarAsesoriaView({
                           title={p.nombre}
                         >
                           {p.fotoUrl ? (
-                            <img src={p.fotoUrl} alt={p.nombre} className="w-full h-full object-cover" />
+                            <img
+                              src={formatImageUrl(p.fotoUrl)}
+                              alt={p.nombre}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover"
+                            />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center bg-[#eee7e3] text-[#88726c]">
                               <Shirt className="w-4 h-4 opacity-40" />
@@ -492,8 +505,10 @@ export default function RealizarAsesoriaView({
                       >
                         {item.prenda?.fotoUrl ? (
                           <img
-                            src={item.prenda.fotoUrl}
+                            src={formatImageUrl(item.prenda.fotoUrl)}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         ) : (

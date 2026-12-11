@@ -11,11 +11,6 @@ export default function Sidebar() {
       <div className="flex flex-col gap-space-lg px-space-md">
         {/* Section 1: Atelier Curation */}
         <div>
-          <div className="px-space-md pb-2">
-            <span className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
-              Atelier Curation
-            </span>
-          </div>
           <nav className="flex flex-col gap-space-xs">
             <NavLink to="/prendas" className={getNavClass}>
               <span className="material-symbols-outlined text-[20px]">styler</span>

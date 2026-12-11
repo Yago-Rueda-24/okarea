@@ -108,7 +108,7 @@ export default function LoginPage() {
               id="tab-login"
               type="button"
             >
-              Acceso Privado
+              Iniciar Sesión
             </button>
             <button
               onClick={() => setMode('register')}
@@ -119,7 +119,7 @@ export default function LoginPage() {
               id="tab-register"
               type="button"
             >
-              Crear Archivo
+              Crear Cuenta
             </button>
           </div>
         </header>
@@ -141,7 +141,7 @@ export default function LoginPage() {
             {/* Bottom Editorial Content */}
             <div className="relative z-10 text-inverse-on-surface mt-auto">
               <blockquote className="font-headline-md text-headline-md text-inverse-on-surface leading-snug tracking-tight font-serif italic">
-                “Un armario ordenado es la expresión más pura de serenidad y estilo personal.”
+                “Un armario ordenado es la expresión más pura de serenidad y estilo personal."
               </blockquote>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
                     className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold"
                     id="status-tag"
                   >
-                    {isLogin ? 'Membresía Activa' : 'Nueva Solicitud de Atelier'}
+                  
                   </span>
                 </div>
                 <h2 className="font-headline-lg text-headline-lg text-on-surface" id="form-heading">
