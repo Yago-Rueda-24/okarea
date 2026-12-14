@@ -158,39 +158,37 @@ export default function AsesoriaActivaPanel({ asesoria, onUpdated, onCancel }) {
                 Tu asesor todavía no ha propuesto ningún conjunto.
               </p>
             ) : (
-              <div className="space-y-space-sm max-h-80 overflow-y-auto pr-1">
+              <div className="space-y-space-sm max-h-[30rem] overflow-y-auto pr-1">
                 {outfits.map((outfit) => (
                   <div
                     key={outfit.id}
                     className="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60"
                   >
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <div className="flex -space-x-2 shrink-0">
-                        {(outfit.items || []).slice(0, 3).map((item) => (
-                          <div
-                            key={item.id}
-                            className="w-8 h-8 rounded-md overflow-hidden border-2 border-surface-container-lowest bg-surface-container-lowest"
-                          >
-                            {item.prenda?.fotoUrl ? (
-                              <img
-                                src={item.prenda.fotoUrl}
-                                alt=""
-                                className="w-full h-full object-cover"
-                              />
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-title-sm text-title-sm text-on-surface font-semibold truncate">
-                          {outfit.nombre}
+                    <div className="mb-1.5">
+                      <p className="font-title-sm text-title-sm text-on-surface font-semibold truncate">
+                        {outfit.nombre}
+                      </p>
+                      {outfit.ocasion && (
+                        <p className="font-body-xs text-body-xs text-on-surface-variant">
+                          {outfit.ocasion}
                         </p>
-                        {outfit.ocasion && (
-                          <p className="font-body-xs text-body-xs text-on-surface-variant">
-                            {outfit.ocasion}
-                          </p>
-                        )}
-                      </div>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2 mb-1.5">
+                      {(outfit.items || []).map((item) => (
+                        <div
+                          key={item.id}
+                          className="w-24 h-32 rounded-lg overflow-hidden border border-surface-container-high/60 bg-surface-container-lowest"
+                        >
+                          {item.prenda?.fotoUrl ? (
+                            <img
+                              src={item.prenda.fotoUrl}
+                              alt={item.prenda.nombre || ''}
+                              className="w-full h-full object-contain"
+                            />
+                          ) : null}
+                        </div>
+                      ))}
                     </div>
                     {outfit.notaEstilista && (
                       <p className="font-body-xs text-body-xs text-on-surface-variant italic">
