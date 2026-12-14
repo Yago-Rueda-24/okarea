@@ -232,7 +232,13 @@ export default function App() {
       />
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8">
+      <main
+        className={`flex-1 w-full mx-auto ${
+          activeWorkspace === 'armario' || activeTab === 'asesorias'
+            ? 'px-3 py-4'
+            : 'max-w-7xl p-6 md:p-8'
+        }`}
+      >
         {activeWorkspace === 'armario' || activeTab === 'asesorias' ? (
           <AsesoriaAdminView />
         ) : activeTab === 'estadisticas' ? (

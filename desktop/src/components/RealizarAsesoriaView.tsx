@@ -17,6 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import type { SolicitudAsesoria, PrendaItem } from './AsesoriaAdminView';
+import ArmarioPanel from './asesoria/ArmarioPanel';
+import VisorPrenda from './asesoria/VisorPrenda';
 
 interface OutfitItemData {
   id: string;
@@ -75,6 +77,9 @@ export default function RealizarAsesoriaView({
   const [ocasionOutfit, setOcasionOutfit] = useState('');
   const [notaOutfit, setNotaOutfit] = useState('');
   const [selectedPrendaIds, setSelectedPrendaIds] = useState<string[]>([]);
+
+  const [pestana, setPestana] = useState<'armario' | 'conjuntos'>('armario');
+  const [visor, setVisor] = useState<{ prendas: PrendaItem[]; index: number } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -225,6 +230,7 @@ export default function RealizarAsesoriaView({
       );
       if (!res.ok) throw new Error('No se pudo crear el conjunto.');
       resetBuilder();
+      setPestana('conjuntos');
       fetchOutfits();
     } catch (err: any) {
       setErrorMsg(err.message || 'Error al crear el conjunto.');
@@ -268,31 +274,70 @@ export default function RealizarAsesoriaView({
 
   if (!asesoria) {
     return (
-      <div className="max-w-7xl mx-auto px-6 py-12 text-center text-[#88726c]">
+      <div className="py-12 text-center text-[#88726c]">
         <RefreshCw className="w-6 h-6 animate-spin text-primary mx-auto mb-3" />
         Cargando asesoría...
       </div>
     );
   }
 
-  return (
-    <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-1.5 text-xs font-semibold text-[#55433e] hover:text-primary cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Volver a solicitudes
-        </button>
+  const nombreCliente = asesoria.user?.nombre || 'Cliente';
+  const seleccionadas = selectedPrendaIds
+    .map((id) => wardrobe.find((p) => p.id === id))
+    .filter((p): p is PrendaItem => Boolean(p));
 
-        <div className="text-right">
-          <p className="text-[10px] uppercase tracking-widest text-[#88726c] font-bold">
-            Realizando asesoría de
-          </p>
+  const tab = (activa: boolean) =>
+    `flex items-center gap-1.5 px-3 py-2.5 text-sm font-bold border-b-2 cursor-pointer ${
+      activa ? 'border-primary text-[#1e1b19]' : 'border-transparent text-[#88726c] hover:text-[#1e1b19]'
+    }`;
+
+  const columna = 'h-[calc(100vh-240px)] min-h-[520px]';
+
+  return (
+    <div className="space-y-3">
+      {/* Barra superior: navegación, cliente y cierre por doble confirmación */}
+      <div className="bg-white rounded-2xl border border-[#eee7e3] px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <div className="flex items-center gap-4">
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#55433e] hover:text-primary cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Volver
+          </button>
           <p className="text-sm font-bold text-[#1e1b19]">
-            {asesoria.user?.nombre || 'Cliente'} · {asesoria.fecha} ({asesoria.horaInicio})
+            {nombreCliente} · {asesoria.fecha} ({asesoria.horaInicio})
           </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs">
+          <span
+            className={`flex items-center gap-1.5 font-semibold ${
+              asesoria.clienteListoParaCerrar ? 'text-[#394b36]' : 'text-[#88726c]'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            Cliente {asesoria.clienteListoParaCerrar ? 'listo para cerrar' : 'sin confirmar'}
+          </span>
+          <span
+            className={`flex items-center gap-1.5 font-semibold ${
+              asesoria.asesorListoParaCerrar ? 'text-[#394b36]' : 'text-[#88726c]'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            Tú {asesoria.asesorListoParaCerrar ? 'has confirmado' : 'sin confirmar'}
+          </span>
+          <button
+            onClick={handleToggleListoParaCerrar}
+            disabled={isTogglingCierre}
+            className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer disabled:opacity-50 ${
+              asesoria.asesorListoParaCerrar
+                ? 'bg-[#faf2ee] text-[#55433e] border border-[#eee7e3] hover:bg-[#eee7e3]'
+                : 'bg-primary text-white hover:bg-[#7a3a24]'
+            }`}
+          >
+            {asesoria.asesorListoParaCerrar ? 'Deshacer confirmación' : 'Marcar como listo para cerrar'}
+          </button>
         </div>
       </div>
 
@@ -308,247 +353,185 @@ export default function RealizarAsesoriaView({
         </div>
       )}
 
-      {/* Barra de cierre por doble confirmación */}
-      <div className="bg-white rounded-2xl border border-[#eee7e3] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-4 text-xs">
-          <span
-            className={`flex items-center gap-1.5 font-semibold ${
-              asesoria.clienteListoParaCerrar ? 'text-[#394b36]' : 'text-[#88726c]'
-            }`}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            Cliente {asesoria.clienteListoParaCerrar ? 'listo para cerrar' : 'aún no ha confirmado'}
-          </span>
-          <span
-            className={`flex items-center gap-1.5 font-semibold ${
-              asesoria.asesorListoParaCerrar ? 'text-[#394b36]' : 'text-[#88726c]'
-            }`}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            Tú {asesoria.asesorListoParaCerrar ? 'has confirmado el cierre' : 'aún no has confirmado'}
-          </span>
-        </div>
-        <button
-          onClick={handleToggleListoParaCerrar}
-          disabled={isTogglingCierre}
-          className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 ${
-            asesoria.asesorListoParaCerrar
-              ? 'bg-[#faf2ee] text-[#55433e] border border-[#eee7e3] hover:bg-[#eee7e3]'
-              : 'bg-primary text-white hover:bg-[#7a3a24]'
-          }`}
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_380px] gap-3">
+        {/* Panel principal: prendas y conjuntos */}
+        <section
+          className={`bg-white rounded-2xl border border-[#eee7e3] shadow-xs flex flex-col overflow-hidden ${columna}`}
         >
-          {asesoria.asesorListoParaCerrar
-            ? 'Deshacer confirmación'
-            : 'Marcar como listo para cerrar'}
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Columna izquierda: armario + conjuntos */}
-        <div className="space-y-6">
-          {/* Armario del cliente */}
-          <div className="bg-white rounded-2xl border border-[#eee7e3] p-5 shadow-xs space-y-3">
-            <div className="flex items-center gap-2">
-              <Shirt className="w-4 h-4 text-primary" />
-              <h3 className="font-serif text-base font-bold text-[#1e1b19]">
-                Armario del cliente
-              </h3>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary text-white font-bold">
-                {wardrobe.length}
-              </span>
+          <div className="px-3 border-b border-[#eee7e3] flex items-center justify-between gap-2">
+            <div className="flex">
+              <button type="button" onClick={() => setPestana('armario')} className={tab(pestana === 'armario')}>
+                <Shirt className="w-4 h-4 text-primary" />
+                Armario ({wardrobe.length})
+              </button>
+              <button type="button" onClick={() => setPestana('conjuntos')} className={tab(pestana === 'conjuntos')}>
+                <Sparkles className="w-4 h-4 text-primary" />
+                Conjuntos ({outfits.length})
+              </button>
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
-              {wardrobe.map((p) => (
-                <div
-                  key={p.id}
-                  className="rounded-lg overflow-hidden bg-[#faf2ee] border border-[#eee7e3] aspect-square relative"
-                  title={p.nombre}
-                >
-                  {p.fotoUrl ? (
-                    <img
-                      src={formatImageUrl(p.fotoUrl)}
-                      alt={p.nombre}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#88726c]">
-                      <Shirt className="w-5 h-5 opacity-40" />
-                    </div>
-                  )}
-                </div>
-              ))}
-              {wardrobe.length === 0 && (
-                <p className="col-span-full text-center text-xs text-[#88726c] py-6">
-                  El cliente no tiene prendas en su armario.
-                </p>
-              )}
-            </div>
+            {!isBuilderOpen && (
+              <button
+                onClick={() => {
+                  setIsBuilderOpen(true);
+                  setPestana('armario');
+                }}
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-[#7a3a24] cursor-pointer whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Nuevo conjunto
+              </button>
+            )}
           </div>
 
-          {/* Conjuntos de la asesoría */}
-          <div className="bg-white rounded-2xl border border-[#eee7e3] p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <h3 className="font-serif text-base font-bold text-[#1e1b19]">
-                  Conjuntos propuestos
-                </h3>
-              </div>
-              {!isBuilderOpen && (
-                <button
-                  onClick={() => setIsBuilderOpen(true)}
-                  className="flex items-center gap-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Nuevo conjunto
-                </button>
-              )}
-            </div>
-
-            <p className="text-[11px] text-[#88726c] italic">
-              Estos conjuntos no son visibles para el cliente hasta que se cierre la asesoría.
-            </p>
+          {/* Se oculta en vez de desmontarse para conservar los filtros */}
+          <div className={pestana === 'armario' ? 'flex-1 min-h-0 flex flex-col' : 'hidden'}>
+            <ArmarioPanel
+              prendas={wardrobe}
+              seleccionando={isBuilderOpen}
+              selectedIds={selectedPrendaIds}
+              onToggleSelect={togglePrenda}
+              onVer={(prendas, index) => setVisor({ prendas, index })}
+            />
 
             {isBuilderOpen && (
-              <div className="p-3 rounded-xl bg-[#faf2ee] border border-[#eee7e3] space-y-2.5">
+              <div className="border-t-2 border-primary/40 bg-[#faf2ee] p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#1e1b19]">Nuevo conjunto</span>
-                  <button onClick={resetBuilder} className="text-[#88726c] hover:text-[#1e1b19] cursor-pointer">
+                  <span className="text-xs font-bold text-[#1e1b19]">
+                    Nuevo conjunto · pulsa las fotos para añadirlas ({selectedPrendaIds.length})
+                  </span>
+                  <button
+                    onClick={resetBuilder}
+                    className="text-[#88726c] hover:text-[#1e1b19] cursor-pointer"
+                    aria-label="Descartar conjunto"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <input
-                  type="text"
-                  value={nombreOutfit}
-                  onChange={(e) => setNombreOutfit(e.target.value)}
-                  placeholder="Nombre del conjunto"
-                  className="w-full px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs"
-                />
-                <input
-                  type="text"
-                  value={ocasionOutfit}
-                  onChange={(e) => setOcasionOutfit(e.target.value)}
-                  placeholder="Ocasión (opcional)"
-                  className="w-full px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs"
-                />
-                <textarea
-                  value={notaOutfit}
-                  onChange={(e) => setNotaOutfit(e.target.value)}
-                  placeholder="Nota del estilista (opcional)"
-                  className="w-full px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs resize-none"
-                  rows={2}
-                />
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#88726c] font-bold mb-1">
-                    Selecciona prendas ({selectedPrendaIds.length})
-                  </p>
-                  <div className="grid grid-cols-5 gap-1.5 max-h-40 overflow-y-auto pr-1">
-                    {wardrobe.map((p) => {
-                      const selected = selectedPrendaIds.includes(p.id);
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => togglePrenda(p.id)}
-                          className={`aspect-square rounded-lg overflow-hidden border-2 relative cursor-pointer ${
-                            selected ? 'border-primary' : 'border-transparent'
-                          }`}
-                          title={p.nombre}
-                        >
-                          {p.fotoUrl ? (
-                            <img
-                              src={formatImageUrl(p.fotoUrl)}
-                              alt={p.nombre}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-[#eee7e3] text-[#88726c]">
-                              <Shirt className="w-4 h-4 opacity-40" />
-                            </div>
-                          )}
-                          {selected && (
-                            <div className="absolute inset-0 bg-primary/30 flex items-center justify-center">
-                              <CheckCircle2 className="w-4 h-4 text-white" />
-                            </div>
-                          )}
-                        </button>
-                      );
-                    })}
+                {seleccionadas.length > 0 && (
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {seleccionadas.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => togglePrenda(p.id)}
+                        title={`Quitar ${p.nombre}`}
+                        className="shrink-0 w-14 h-[4.5rem] rounded-lg overflow-hidden bg-white border border-[#eee7e3] cursor-pointer"
+                      >
+                        {p.fotoUrl ? (
+                          <img src={formatImageUrl(p.fotoUrl)} alt={p.nombre} className="w-full h-full object-contain" />
+                        ) : (
+                          <Shirt className="w-5 h-5 m-auto text-[#88726c]/40" />
+                        )}
+                      </button>
+                    ))}
                   </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <input
+                    type="text"
+                    value={nombreOutfit}
+                    onChange={(e) => setNombreOutfit(e.target.value)}
+                    placeholder="Nombre del conjunto"
+                    className="flex-1 min-w-[140px] px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={ocasionOutfit}
+                    onChange={(e) => setOcasionOutfit(e.target.value)}
+                    placeholder="Ocasión (opcional)"
+                    className="flex-1 min-w-[120px] px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={notaOutfit}
+                    onChange={(e) => setNotaOutfit(e.target.value)}
+                    placeholder="Nota del estilista (opcional)"
+                    className="flex-[2] min-w-[180px] px-3 py-1.5 bg-white border border-[#eee7e3] rounded-lg text-xs"
+                  />
+                  <button
+                    onClick={handleCrearOutfit}
+                    disabled={isSavingOutfit}
+                    className="px-4 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-[#7a3a24] disabled:opacity-50 cursor-pointer"
+                  >
+                    {isSavingOutfit ? 'Guardando...' : 'Guardar conjunto'}
+                  </button>
                 </div>
-                <button
-                  onClick={handleCrearOutfit}
-                  disabled={isSavingOutfit}
-                  className="w-full py-1.5 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-[#7a3a24] disabled:opacity-50 cursor-pointer"
-                >
-                  {isSavingOutfit ? 'Guardando...' : 'Guardar conjunto'}
-                </button>
               </div>
             )}
+          </div>
 
-            <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
-              {outfits.length === 0 && !isBuilderOpen && (
-                <p className="text-center text-xs text-[#88726c] py-6">
+          {pestana === 'conjuntos' && (
+            <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
+              <p className="text-[11px] text-[#88726c] italic">
+                Estos conjuntos no son visibles para el cliente hasta que se cierre la asesoría.
+              </p>
+              {outfits.length === 0 && (
+                <p className="text-center text-xs text-[#88726c] py-10">
                   Aún no has creado ningún conjunto para esta asesoría.
                 </p>
               )}
-              {outfits.map((outfit) => (
-                <div
-                  key={outfit.id}
-                  className="p-3 rounded-xl bg-[#faf2ee]/60 border border-[#eee7e3] flex items-start gap-3"
-                >
-                  <div className="flex -space-x-2 shrink-0">
-                    {outfit.items.slice(0, 3).map((item) => (
-                      <div
-                        key={item.id}
-                        className="w-8 h-8 rounded-md overflow-hidden border-2 border-white bg-white"
-                      >
-                        {item.prenda?.fotoUrl ? (
-                          <img
-                            src={formatImageUrl(item.prenda.fotoUrl)}
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Shirt className="w-4 h-4 m-auto text-[#88726c]/40" />
-                        )}
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-3">
+                {outfits.map((outfit) => (
+                  <div key={outfit.id} className="p-3 rounded-xl bg-[#faf2ee]/60 border border-[#eee7e3] space-y-2">
+                    <div className="flex items-start gap-2">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-bold text-[#1e1b19] truncate">{outfit.nombre}</p>
+                        {outfit.ocasion && <p className="text-xs text-[#88726c]">{outfit.ocasion}</p>}
                       </div>
-                    ))}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-[#1e1b19] truncate">{outfit.nombre}</p>
-                    {outfit.ocasion && (
-                      <p className="text-[10px] text-[#88726c]">{outfit.ocasion}</p>
+                      <button
+                        onClick={() => handleEliminarOutfit(outfit.id)}
+                        className="text-[#88726c] hover:text-[#93000a] cursor-pointer shrink-0"
+                        title="Eliminar borrador"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {outfit.items.map((item, index) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() =>
+                            setVisor({ prendas: outfit.items.map((i) => i.prenda), index })
+                          }
+                          title={item.prenda?.nombre}
+                          className="aspect-[3/4] rounded-lg overflow-hidden bg-white border border-[#eee7e3] cursor-pointer"
+                        >
+                          {item.prenda?.fotoUrl ? (
+                            <img
+                              src={formatImageUrl(item.prenda.fotoUrl)}
+                              alt={item.prenda.nombre}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
+                            <Shirt className="w-6 h-6 m-auto text-[#88726c]/40" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                    {outfit.notaEstilista && (
+                      <p className="text-xs text-[#55433e] italic">"{outfit.notaEstilista}"</p>
                     )}
                   </div>
-                  <button
-                    onClick={() => handleEliminarOutfit(outfit.id)}
-                    className="text-[#88726c] hover:text-[#93000a] cursor-pointer shrink-0"
-                    title="Eliminar borrador"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          )}
+        </section>
 
-        {/* Columna derecha: chat */}
-        <div className="bg-white rounded-2xl border border-[#eee7e3] shadow-xs flex flex-col h-[calc(100vh-320px)] min-h-[420px]">
-          <div className="p-4 border-b border-[#eee7e3] flex items-center gap-2">
+        {/* Barra lateral derecha: chat */}
+        <aside
+          className={`bg-white rounded-2xl border border-[#eee7e3] shadow-xs flex flex-col overflow-hidden ${columna}`}
+        >
+          <div className="p-3 border-b border-[#eee7e3] flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-primary" />
-            <h3 className="font-serif text-base font-bold text-[#1e1b19]">
+            <h3 className="font-serif text-base font-bold text-[#1e1b19] truncate">
               Chat con {asesoria.user?.nombre || 'el cliente'}
             </h3>
           </div>
-          <div className="flex-1 p-4 overflow-y-auto space-y-3">
+          <div className="flex-1 min-h-0 p-3 overflow-y-auto space-y-3">
             {mensajes.length === 0 ? (
               <div className="h-full flex items-center justify-center text-[#88726c] text-xs">
                 Todavía no hay mensajes en esta asesoría.
@@ -558,7 +541,7 @@ export default function RealizarAsesoriaView({
                 const isAsesor = msg.autorRol === 'ASESOR';
                 return (
                   <div key={msg.id} className={`flex flex-col ${isAsesor ? 'items-end' : 'items-start'}`}>
-                    <div className="flex items-end gap-2 max-w-[80%]">
+                    <div className="flex items-end gap-2 max-w-[90%]">
                       {isAsesor && (
                         <div className="w-6 h-6 rounded-lg bg-primary text-white flex items-center justify-center order-2 shrink-0">
                           <ShieldCheck className="w-3.5 h-3.5" />
@@ -570,7 +553,7 @@ export default function RealizarAsesoriaView({
                         </div>
                       )}
                       <div
-                        className={`px-3 py-2 rounded-xl text-xs ${
+                        className={`min-w-0 break-words px-3 py-2 rounded-xl text-xs ${
                           isAsesor
                             ? 'bg-primary text-white rounded-br-sm'
                             : 'bg-[#faf2ee] text-[#1e1b19] rounded-bl-sm'
@@ -591,7 +574,7 @@ export default function RealizarAsesoriaView({
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Escribe un mensaje..."
-              className="flex-1 px-3 py-2 bg-[#faf2ee] border border-[#eee7e3] rounded-xl text-xs focus:outline-hidden focus:ring-1 focus:ring-primary"
+              className="flex-1 min-w-0 px-3 py-2 bg-[#faf2ee] border border-[#eee7e3] rounded-xl text-xs focus:outline-hidden focus:ring-1 focus:ring-primary"
             />
             <button
               type="submit"
@@ -601,8 +584,19 @@ export default function RealizarAsesoriaView({
               <Send className="w-4 h-4" />
             </button>
           </form>
-        </div>
+        </aside>
       </div>
+
+      {visor && (
+        <VisorPrenda
+          prendas={visor.prendas}
+          index={visor.index}
+          onChangeIndex={(index) => setVisor({ ...visor, index })}
+          onClose={() => setVisor(null)}
+          selectedIds={selectedPrendaIds}
+          onToggleSelect={isBuilderOpen ? togglePrenda : undefined}
+        />
+      )}
     </div>
   );
 }
