@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import type { SolicitudAsesoria, PrendaItem } from './AsesoriaAdminView';
+import { useNotificaciones } from '../utils/notificaciones';
 import ArmarioPanel from './asesoria/ArmarioPanel';
 import VisorPrenda from './asesoria/VisorPrenda';
 
@@ -82,6 +83,7 @@ export default function RealizarAsesoriaView({
   const [visor, setVisor] = useState<{ prendas: PrendaItem[]; index: number } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { registrarChat } = useNotificaciones();
 
   const fetchDetalle = async () => {
     try {
@@ -148,9 +150,9 @@ export default function RealizarAsesoriaView({
 
   useEffect(() => {
     fetchMensajes();
-    const interval = setInterval(fetchMensajes, 3000);
-    return () => clearInterval(interval);
-  }, [asesoriaId]);
+    // Los mensajes nuevos llegan por SSE.
+    return registrarChat(asesoriaId, fetchMensajes);
+  }, [asesoriaId, registrarChat]);
 
   useEffect(() => {
     const interval = setInterval(fetchDetalle, 5000);

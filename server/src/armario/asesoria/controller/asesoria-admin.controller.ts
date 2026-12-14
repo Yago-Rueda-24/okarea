@@ -6,11 +6,13 @@ import {
   Param,
   Patch,
   Post,
+  Sse,
   UseGuards,
 } from '@nestjs/common';
 import { AdminOrStylistGuard } from '../../auth/guards/admin-or-stylist.guard';
 import { AsesoriaService } from '../dominio/services/asesoria.service';
 import { EstadoAsesoria } from '../dominio/enums/estado-asesoria.enum';
+import { SseAsesoriaNotificador } from '../infraestructura/notificaciones/sse-asesoria-notificador';
 import { OutfitsService } from '../../outfits/dominio/services/outfits.service';
 import { CreateOutfitDto } from '../../outfits/controller/dto/create-outfit.dto';
 import { CreateAsesoriaMensajeDto } from './dto/create-asesoria-mensaje.dto';
@@ -21,7 +23,18 @@ export class AsesoriaAdminController {
   constructor(
     private readonly asesoriaService: AsesoriaService,
     private readonly outfitsService: OutfitsService,
+    private readonly notificador: SseAsesoriaNotificador,
   ) {}
+
+  @Sse('eventos')
+  eventos() {
+    return this.notificador.flujoAsesores();
+  }
+
+  @Get('mensajes/no-leidos')
+  contarNoLeidos() {
+    return this.asesoriaService.contarMensajesNoLeidos('asesor');
+  }
 
   @Get('solicitudes')
   obtenerTodasLasSolicitudes() {

@@ -13,6 +13,8 @@ import { UsersModule } from '../users/users.module';
 import { AuthModule } from '../auth/auth.module';
 import { AdminOrStylistGuard } from '../auth/guards/admin-or-stylist.guard';
 import { OutfitsModule } from '../outfits/outfits.module';
+import { SseModule } from '../../common/sse/sse.module';
+import { SseAsesoriaNotificador } from './infraestructura/notificaciones/sse-asesoria-notificador';
 
 @Module({
   imports: [
@@ -22,11 +24,13 @@ import { OutfitsModule } from '../outfits/outfits.module';
     UsersModule,
     AuthModule,
     OutfitsModule,
+    SseModule,
   ],
   controllers: [AsesoriaController, AsesoriaAdminController],
   providers: [
     TypeOrmAsesoriaRepository,
     TypeOrmAsesoriaMensajeRepository,
+    SseAsesoriaNotificador,
     AsesoriaService,
     AdminOrStylistGuard,
   ],

@@ -17,6 +17,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import RealizarAsesoriaView from './RealizarAsesoriaView';
+import { useNotificaciones } from '../utils/notificaciones';
 
 export type EstadoSolicitudAsesoria =
   | 'SOLICITADA'
@@ -73,7 +74,15 @@ export interface PrendaItem {
   createdAt?: string;
 }
 
-export default function AsesoriaAdminView() {
+export default function AsesoriaAdminView({
+  abrirAsesoriaId,
+  onAbierta,
+}: {
+  /** Asesoría que hay que abrir porque se ha pulsado su aviso. */
+  abrirAsesoriaId: string | null;
+  onAbierta: () => void;
+}) {
+  const { noLeidos } = useNotificaciones();
   const [solicitudes, setSolicitudes] = useState<SolicitudAsesoria[]>([]);
   const [selectedSolicitudId, setSelectedSolicitudId] = useState<string | null>(null);
   const [loadingList, setLoadingList] = useState(true);
@@ -154,6 +163,13 @@ export default function AsesoriaAdminView() {
   useEffect(() => {
     fetchSolicitudes();
   }, []);
+
+  useEffect(() => {
+    if (!abrirAsesoriaId) return;
+    setWorkingOnId(abrirAsesoriaId);
+    setSelectedSolicitudId(abrirAsesoriaId);
+    onAbierta();
+  }, [abrirAsesoriaId, onAbierta]);
 
   useEffect(() => {
     if (selectedSolicitudId) {
@@ -249,6 +265,7 @@ export default function AsesoriaAdminView() {
   if (workingOnId) {
     return (
       <RealizarAsesoriaView
+        key={workingOnId}
         asesoriaId={workingOnId}
         onBack={() => setWorkingOnId(null)}
         onClosed={() => {
@@ -397,6 +414,12 @@ export default function AsesoriaAdminView() {
                         {ESTADO_LABELS[solicitud.estado]}
                       </span>
                     </div>
+
+                    {noLeidos[solicitud.id] > 0 && (
+                      <p className="mb-2 inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-bold">
+                        {noLeidos[solicitud.id]} sin leer
+                      </p>
+                    )}
 
                     {/* Solicitante */}
                     <div className="flex items-center gap-2 mb-2">

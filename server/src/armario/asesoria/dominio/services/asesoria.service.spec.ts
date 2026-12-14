@@ -14,6 +14,7 @@ import { User } from '../../../users/dominio/entities/user.entity';
 import { PrendasService } from '../../../prendas/dominio/services/prendas.service';
 import { Prenda } from '../../../prendas/dominio/entities/prenda.entity';
 import { OutfitsService } from '../../../outfits/dominio/services/outfits.service';
+import { SseAsesoriaNotificador } from '../../infraestructura/notificaciones/sse-asesoria-notificador';
 
 describe('AsesoriaService', () => {
   let service: AsesoriaService;
@@ -21,6 +22,7 @@ describe('AsesoriaService', () => {
   let prendasService: jest.Mocked<PrendasService>;
   let mensajeRepo: jest.Mocked<TypeOrmAsesoriaMensajeRepository>;
   let outfitsService: jest.Mocked<OutfitsService>;
+  let notificador: jest.Mocked<SseAsesoriaNotificador>;
 
   const mockUser: User = {
     id: 'user-uuid-1',
@@ -101,6 +103,10 @@ describe('AsesoriaService', () => {
           provide: OutfitsService,
           useValue: mockOutfitsSvc,
         },
+        {
+          provide: SseAsesoriaNotificador,
+          useValue: { mensajeEnviado: jest.fn() },
+        },
       ],
     }).compile();
 
@@ -109,6 +115,7 @@ describe('AsesoriaService', () => {
     prendasService = module.get(PrendasService);
     mensajeRepo = module.get(TypeOrmAsesoriaMensajeRepository);
     outfitsService = module.get(OutfitsService);
+    notificador = module.get(SseAsesoriaNotificador);
   });
 
   describe('calcularHoraFin', () => {
@@ -435,6 +442,30 @@ describe('AsesoriaService', () => {
         'Hola',
         mockUser.id,
       );
+    });
+
+    it('debe notificar el mensaje una vez guardado', async () => {
+      repository.findById.mockResolvedValue({ ...mockAsesoria });
+      mensajeRepo.createAndSave.mockResolvedValue({ id: 'msg-1' } as any);
+
+      await service.enviarMensaje(mockAsesoria.id, 'asesor', 'Hola');
+
+      expect(notificador.mensajeEnviado).toHaveBeenCalledWith(
+        expect.objectContaining({ id: mockAsesoria.id }),
+        { id: 'msg-1' },
+      );
+    });
+
+    it('un fallo al notificar no debe romper el envío', async () => {
+      repository.findById.mockResolvedValue({ ...mockAsesoria });
+      mensajeRepo.createAndSave.mockResolvedValue({ id: 'msg-1' } as any);
+      notificador.mensajeEnviado.mockImplementation(() => {
+        throw new Error('sin conexión');
+      });
+
+      await expect(
+        service.enviarMensaje(mockAsesoria.id, 'asesor', 'Hola'),
+      ).resolves.toEqual({ id: 'msg-1' });
     });
 
     it('debe rechazar mensajes si la asesoría está SOLICITADA', async () => {

@@ -63,6 +63,14 @@ export async function getMensajesAsesoriaApi(id) {
 }
 
 /**
+ * Mensajes sin leer del cliente, agrupados por asesoría
+ */
+export async function getNoLeidosAsesoriaApi() {
+  const response = await apiClient.get('/armario/asesoria/mensajes/no-leidos');
+  return response.data;
+}
+
+/**
  * Envía un mensaje en el chat de una asesoría
  */
 export async function enviarMensajeAsesoriaApi(id, contenido) {

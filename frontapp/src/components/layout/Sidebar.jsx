@@ -1,6 +1,9 @@
 import { NavLink } from 'react-router-dom';
+import { useNotificaciones } from '../../context/useNotificaciones';
 
 export default function Sidebar() {
+  const { totalNoLeidos } = useNotificaciones();
+
   const getNavClass = ({ isActive }) =>
     isActive
       ? 'flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all bg-surface-container-lowest text-primary font-title-md shadow-[0_2px_8px_rgba(28,25,23,0.04)]'
@@ -23,6 +26,14 @@ export default function Sidebar() {
             <NavLink to="/asesoria-vip" className={getNavClass}>
               <span className="material-symbols-outlined text-[20px]">diamond</span>
               <span>Asesoría VIP</span>
+              {totalNoLeidos > 0 && (
+                <span
+                  className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center"
+                  aria-label={`${totalNoLeidos} mensajes sin leer`}
+                >
+                  {totalNoLeidos}
+                </span>
+              )}
             </NavLink>
           </nav>
         </div>

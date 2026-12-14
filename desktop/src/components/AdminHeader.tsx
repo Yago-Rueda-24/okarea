@@ -1,4 +1,5 @@
 import { CategoryType } from '../types/product';
+import { useNotificaciones } from '../utils/notificaciones';
 import {
   Plus,
   Search,
@@ -46,6 +47,8 @@ export default function AdminHeader({
   onRefresh,
   isRefreshing,
 }: AdminHeaderProps) {
+  const { totalNoLeidos } = useNotificaciones();
+
   const blogTabs: { id: BlogTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'moda', label: 'Moda', icon: ShoppingBag },
     { id: 'eventos', label: 'Eventos', icon: Calendar },
@@ -165,6 +168,14 @@ export default function AdminHeader({
               >
                 VIP
               </span>
+              {totalNoLeidos > 0 && (
+                <span
+                  className="min-w-4 h-4 px-1 rounded-full bg-[#ba1a1a] text-white text-[10px] font-bold flex items-center justify-center"
+                  aria-label={`${totalNoLeidos} mensajes sin leer`}
+                >
+                  {totalNoLeidos}
+                </span>
+              )}
             </button>
           </div>
         </div>

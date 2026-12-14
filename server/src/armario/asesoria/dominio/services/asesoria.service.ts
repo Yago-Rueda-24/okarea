@@ -3,6 +3,7 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { TypeOrmAsesoriaRepository } from '../../infraestructura/persistencia/typeorm-asesoria.repository';
@@ -14,6 +15,7 @@ import { EstadoAsesoria } from '../enums/estado-asesoria.enum';
 import { PrendasService } from '../../../prendas/dominio/services/prendas.service';
 import { Prenda } from '../../../prendas/dominio/entities/prenda.entity';
 import { OutfitsService } from '../../../outfits/dominio/services/outfits.service';
+import { SseAsesoriaNotificador } from '../../infraestructura/notificaciones/sse-asesoria-notificador';
 
 export type RolAsesoria = 'cliente' | 'asesor';
 
@@ -37,11 +39,14 @@ export class AsesoriaService {
     '19:00',
   ];
 
+  private readonly logger = new Logger(AsesoriaService.name);
+
   constructor(
     private readonly asesoriaRepo: TypeOrmAsesoriaRepository,
     private readonly prendasService: PrendasService,
     private readonly mensajeRepo: TypeOrmAsesoriaMensajeRepository,
     private readonly outfitsService: OutfitsService,
+    private readonly notificador: SseAsesoriaNotificador,
   ) {}
 
   calcularHoraFin(horaInicio: string): string {
@@ -243,12 +248,27 @@ export class AsesoriaService {
     }
 
     const autorRol = rol === 'cliente' ? 'CLIENTE' : 'ASESOR';
-    return this.mensajeRepo.createAndSave(
+    const mensaje = await this.mensajeRepo.createAndSave(
       asesoriaId,
       autorRol,
       contenido,
       rol === 'cliente' ? userId : undefined,
     );
+
+    // El mensaje ya está guardado: un fallo al avisar no debe romper el envío.
+    try {
+      this.notificador.mensajeEnviado(asesoria, mensaje);
+    } catch (err) {
+      this.logger.warn(`No se pudo notificar el mensaje ${mensaje.id}: ${err}`);
+    }
+
+    return mensaje;
+  }
+
+  contarMensajesNoLeidos(rol: RolAsesoria, userId?: string) {
+    return rol === 'cliente'
+      ? this.mensajeRepo.contarNoLeidosPorCliente(userId as string)
+      : this.mensajeRepo.contarNoLeidosPorAsesor();
   }
 
   async obtenerOutfitsDeAsesoria(asesoriaId: string, userId: string) {

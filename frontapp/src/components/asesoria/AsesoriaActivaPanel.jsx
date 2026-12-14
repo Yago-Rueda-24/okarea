@@ -6,6 +6,7 @@ import {
   desmarcarListoParaCerrarApi,
   getOutfitsAsesoriaApi,
 } from '../../api/asesoria';
+import { useNotificaciones } from '../../context/useNotificaciones';
 
 const ESTADO_LABELS = {
   SOLICITADA: 'Solicitada',
@@ -21,6 +22,7 @@ export default function AsesoriaActivaPanel({ asesoria, onUpdated, onCancel }) {
   const [isToggling, setIsToggling] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
   const messagesEndRef = useRef(null);
+  const { registrarChat } = useNotificaciones();
 
   const puedeChatear = asesoria.estado === 'ACEPTADA' || asesoria.estado === 'EN_CURSO';
   const puedeCancelar = asesoria.estado === 'SOLICITADA' || asesoria.estado === 'ACEPTADA';
@@ -46,14 +48,20 @@ export default function AsesoriaActivaPanel({ asesoria, onUpdated, onCancel }) {
   useEffect(() => {
     if (!puedeChatear) return undefined;
     const asesoriaId = asesoria.id;
-    const poll = () => {
+    const cargarInicial = () => {
       fetchMensajes(asesoriaId);
       fetchOutfits(asesoriaId);
     };
-    const interval = setInterval(poll, 4000);
-    poll();
+    cargarInicial();
+    // Los mensajes llegan por SSE; los conjuntos siguen consultándose.
+    const interval = setInterval(() => fetchOutfits(asesoriaId), 4000);
     return () => clearInterval(interval);
   }, [asesoria.id, puedeChatear]);
+
+  useEffect(() => {
+    if (!puedeChatear) return undefined;
+    return registrarChat(asesoria.id, () => fetchMensajes(asesoria.id));
+  }, [asesoria.id, puedeChatear, registrarChat]);
 
   // Desplaza solo la caja del chat (no la página) y únicamente cuando hay un
   // mensaje nuevo: el polling devuelve un array distinto en cada ciclo.
