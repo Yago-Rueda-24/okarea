@@ -108,9 +108,13 @@ export default function AdminChatView() {
     }
   }, [selectedSessionId]);
 
+  // Desplaza solo la caja del chat (no la página) y únicamente cuando hay un
+  // mensaje nuevo: el polling devuelve un array distinto en cada ciclo.
+  const lastMessageId = messages[messages.length - 1]?.id;
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    const chat = messagesEndRef.current?.parentElement;
+    chat?.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+  }, [lastMessageId]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();

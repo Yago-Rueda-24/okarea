@@ -152,9 +152,13 @@ export default function RealizarAsesoriaView({
     return () => clearInterval(interval);
   }, [asesoriaId]);
 
+  // Desplaza solo la caja del chat (no la página) y únicamente cuando hay un
+  // mensaje nuevo: el polling devuelve un array distinto en cada ciclo.
+  const ultimoMensajeId = mensajes[mensajes.length - 1]?.id;
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [mensajes]);
+    const chat = messagesEndRef.current?.parentElement;
+    chat?.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
+  }, [ultimoMensajeId, asesoria?.id]);
 
   useEffect(() => {
     if (asesoria?.estado === 'CERRADA') {
