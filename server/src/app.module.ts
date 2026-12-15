@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module';
 import { BlogModule, BLOG_ENTITIES } from './blog/blog.module';
 import { ArmarioModule, ARMARIO_ENTITIES } from './armario/armario.module';
+import { UpdatesModule } from './updates/updates.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { ArmarioModule, ARMARIO_ENTITIES } from './armario/armario.module';
     HealthModule,
     BlogModule,
     ArmarioModule,
+    UpdatesModule,
   ],
   providers: [
     {

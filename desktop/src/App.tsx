@@ -12,6 +12,7 @@ import VisitsStatsView from './components/VisitsStatsView';
 import AdminChatView from './components/AdminChatView';
 import NotificacionesAsesoria from './components/NotificacionesAsesoria';
 import AsesoriaAdminView from './components/AsesoriaAdminView';
+import UpdateBanner from './components/UpdateBanner';
 import {
   Edit3,
   Trash2,
@@ -628,6 +629,7 @@ export default function App() {
           initialPlace={selectedPlace}
         />
       </div>
+      <UpdateBanner />
     </NotificacionesAsesoria>
   );
 }

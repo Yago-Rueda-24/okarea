@@ -22,3 +22,16 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
   // You can expose other APTs you need here.
   // ...
 })
+
+// --------- Actualizaciones de la app ---------
+contextBridge.exposeInMainWorld('updater', {
+  getPending: (): Promise<string | null> => ipcRenderer.invoke('updater:get-pending'),
+  install: (): Promise<void> => ipcRenderer.invoke('updater:install'),
+  onDownloaded(callback: (version: string) => void) {
+    const listener = (_event: Electron.IpcRendererEvent, version: string) => callback(version)
+    ipcRenderer.on('updater:downloaded', listener)
+    return () => {
+      ipcRenderer.off('updater:downloaded', listener)
+    }
+  },
+})

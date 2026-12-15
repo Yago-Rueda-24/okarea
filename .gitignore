@@ -31,3 +31,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Instaladores servidos por el endpoint de actualizaciones
+/updates/

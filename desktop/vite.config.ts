@@ -12,6 +12,12 @@ export default defineConfig({
     electron({
       main: {
         entry: 'electron/main.ts',
+        vite: {
+          build: {
+            // electron-updater es CommonJS: no se puede empaquetar dentro del bundle ESM
+            rollupOptions: { external: ['electron-updater'] },
+          },
+        },
       },
       preload: {
         input: path.join(__dirname, 'electron/preload.ts'),

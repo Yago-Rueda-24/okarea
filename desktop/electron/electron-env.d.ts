@@ -24,4 +24,10 @@ declare namespace NodeJS {
 // Used in Renderer process, expose in `preload.ts`
 interface Window {
   ipcRenderer: import('electron').IpcRenderer
+  // Solo existe dentro de Electron
+  updater?: {
+    getPending(): Promise<string | null>
+    install(): Promise<void>
+    onDownloaded(callback: (version: string) => void): () => void
+  }
 }

@@ -4,6 +4,11 @@
   "appId": "es.okarea.desktop",
   "asar": true,
   "productName": "Okarea",
+  // De dónde descarga la app sus actualizaciones (genera latest.yml y app-update.yml)
+  "publish": {
+    "provider": "generic",
+    "url": "https://okarea.es/api/v1/updates/desktop"
+  },
   "directories": {
     "output": "release/${version}"
   },
