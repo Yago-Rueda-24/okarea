@@ -31,12 +31,12 @@ export default function Header({ onOpenNewPrenda }) {
         : 'Miembro Colección';
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-20 bg-surface/90 backdrop-blur-xl z-50 shadow-[0_1px_8px_rgba(28,25,23,0.04)]">
+    <header className="fixed top-0 left-0 right-0 h-20 bg-brand-plum text-on-brand-plum border-b border-plum-tint-mid/20 shadow-sm z-50">
       <div className="h-20 w-full px-gutter flex items-center justify-between gap-gutter">
         {/* Brand / Logo */}
         <div className="flex items-center gap-space-lg">
           <Link to="/prendas" className="flex items-center gap-space-sm group">
-            <span className="font-headline-md text-headline-md text-on-surface tracking-tight font-normal text-primary">
+            <span className="font-headline-md text-2xl font-bold tracking-tight text-on-brand-plum">
               OKAREA
             </span>
           </Link>
@@ -46,7 +46,7 @@ export default function Header({ onOpenNewPrenda }) {
         <div className="flex items-center gap-space-md">
           <button
             onClick={onOpenNewPrenda}
-            className="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all shadow-[0_4px_20px_-2px_rgba(28,25,23,0.08)] cursor-pointer"
+            className="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-brand-burgundy text-on-brand-burgundy font-label-md text-label-md font-bold rounded-full hover:bg-surface-bright hover:text-brand-burgundy transition-colors shadow-sm cursor-pointer"
             type="button"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
@@ -55,31 +55,31 @@ export default function Header({ onOpenNewPrenda }) {
 
           <button
             aria-label="Notificaciones"
-            className="p-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors relative cursor-pointer"
+            className="p-space-sm rounded-full text-on-brand-plum hover:bg-plum-tint-soft hover:text-brand-burgundy transition-colors relative cursor-pointer"
             type="button"
           >
             <span className="material-symbols-outlined text-[22px]">notifications</span>
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-plum-tint-mid ring-2 ring-brand-plum"></span>
           </button>
 
           {/* Profile Dropdown Container */}
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-container-high transition-all cursor-pointer focus:outline-none"
+              className="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-white/15 transition-all cursor-pointer focus:outline-none"
               type="button"
               id="user-menu-button"
               aria-expanded={isMenuOpen}
             >
               <img
                 alt="Profile"
-                className="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant"
+                className="w-8 h-8 rounded-full object-cover ring-2 ring-plum-tint-mid"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgJhknyU28ZaK1BqvomN2D59Vr5e5vhGEShJkfMcWey7BuEBwwy0K25ka-y-P5HSSCUMexx21DPMke3Pw8j32-1AieO1e8gey43ZZCBnWegEK2NtOxYNr5DZx_79KBkZt1Lag6-hNFYnbHK1haC1oMzGDphLn4lGzLHFa3LDMQSPeJfaMvIH7qN3glgDgBY214w_qoPV_L65wjBURKeHZ4ZGO-HafFksCFkIzzWuU"
               />
-              <span className="hidden sm:inline-block font-label-md text-label-md text-on-surface font-medium max-w-[120px] truncate">
+              <span className="hidden sm:inline-block font-label-md text-label-md text-on-brand-plum font-bold max-w-[120px] truncate">
                 {user?.nombre || 'Usuario'}
               </span>
-              <span className="material-symbols-outlined text-outline text-[18px]">
+              <span className="material-symbols-outlined text-plum-tint-mid text-[18px]">
                 {isMenuOpen ? 'expand_less' : 'expand_more'}
               </span>
             </button>

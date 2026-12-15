@@ -18,6 +18,7 @@ export default function PrendasPage() {
   } = useOutletContext() || {};
 
   const [activeCategory, setActiveCategory] = useState('all');
+  const [localSearch, setLocalSearch] = useState('');
 
   // Handle wear logging with Axios sync
   const handleLogWear = async (prendaId) => {
@@ -68,8 +69,9 @@ export default function PrendasPage() {
     }
 
     // Search query filter
-    if (searchTerm && searchTerm.trim()) {
-      const q = searchTerm.toLowerCase();
+    const query = (localSearch.trim() || searchTerm || '').trim();
+    if (query) {
+      const q = query.toLowerCase();
       list = list.filter(
         (p) =>
           p.title?.toLowerCase().includes(q) ||
@@ -80,7 +82,7 @@ export default function PrendasPage() {
     }
 
     return list;
-  }, [prendas, activeCategory, searchTerm]);
+  }, [prendas, activeCategory, searchTerm, localSearch]);
 
   // Selected prenda for technical side drawer
   const selectedPrenda = useMemo(
@@ -118,7 +120,12 @@ export default function PrendasPage() {
       </section>
 
       {/* 2. Horizontal Category Filters */}
-      <CategoryFilters activeCategory={activeCategory} onSelectCategory={setActiveCategory} />
+      <CategoryFilters
+        activeCategory={activeCategory}
+        onSelectCategory={setActiveCategory}
+        searchQuery={localSearch}
+        onSearchChange={setLocalSearch}
+      />
 
       {/* 3. Main Workspace: Grid & Detail Drawer */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-space-lg mt-space-md">

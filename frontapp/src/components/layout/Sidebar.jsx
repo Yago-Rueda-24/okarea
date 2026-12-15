@@ -6,11 +6,11 @@ export default function Sidebar() {
 
   const getNavClass = ({ isActive }) =>
     isActive
-      ? 'flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all bg-surface-container-lowest text-primary font-title-md shadow-[0_2px_8px_rgba(28,25,23,0.04)]'
-      : 'flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md';
+      ? 'flex items-center gap-space-md px-space-md py-space-sm rounded-full transition-all bg-brand-burgundy text-on-brand-burgundy font-title-md font-bold shadow-md'
+      : 'flex items-center gap-space-md px-space-md py-space-sm rounded-full text-brand-burgundy hover:bg-white/60 transition-all font-body-md text-body-md font-bold';
 
   return (
-    <aside className="fixed left-0 top-20 bottom-0 w-64 bg-surface-container-low z-40 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(28,25,23,0.03)]">
+    <aside className="fixed left-0 top-20 bottom-0 w-64 bg-plum-tint-mid border-r border-brand-plum/20 z-40 flex flex-col justify-between py-space-lg shadow-sm">
       <div className="flex flex-col gap-space-lg px-space-md">
         {/* Section 1: Atelier Curation */}
         <div>
@@ -28,7 +28,7 @@ export default function Sidebar() {
               <span>Asesoría VIP</span>
               {totalNoLeidos > 0 && (
                 <span
-                  className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center"
+                  className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-brand-plum text-on-brand-plum text-label-sm font-bold flex items-center justify-center"
                   aria-label={`${totalNoLeidos} mensajes sin leer`}
                 >
                   {totalNoLeidos}

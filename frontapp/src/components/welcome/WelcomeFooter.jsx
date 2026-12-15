@@ -1,31 +1,20 @@
 export default function WelcomeFooter() {
   return (
-    <footer className="w-full bg-surface-container-low mt-space-xl py-space-xl">
-      <div className="w-full px-gutter lg:px-margin">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-space-lg pb-space-lg">
-          <div className="flex flex-col gap-space-xs">
-            <span className="font-headline-md text-headline-md text-on-surface">
-              Ok Area
-            </span>
-            <p className="font-body-sm text-body-sm text-on-surface-variant max-w-md">
-              Atelier de archivo y estilismo privado para colecciones personales de alto valor y
-              vestidores contemporáneos.
-            </p>
-          </div>
+    <footer className="w-full bg-plum-tint-soft border-t border-outline-variant py-10 text-brand-burgundy">
+      <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+        <div className="pb-8 border-b border-outline-variant flex flex-col gap-2">
+          <span className="font-headline-md text-2xl font-bold text-brand-burgundy">OKAREA</span>
+          <p className="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+            Digitaliza tu armario y descubre nuevas formas de combinarlo con la ayuda de estilistas digitales.
+          </p>
         </div>
 
-        <div className="pt-space-lg flex flex-col sm:flex-row justify-between items-center gap-space-sm font-body-sm text-body-sm text-outline border-t border-surface-container-highest/60">
-          <p>© 2025 Ok Area. Todos los derechos reservados. Madrid — París.</p>
-          <div className="flex gap-space-lg font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">
-            <a href="#privacy" className="hover:text-on-surface transition-colors">
-              Privacidad
-            </a>
-            <a href="#terms" className="hover:text-on-surface transition-colors">
-              Términos
-            </a>
-            <a href="#contact" className="hover:text-on-surface transition-colors">
-              Contacto Atelier
-            </a>
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-2 font-body-sm text-body-sm text-on-surface-variant">
+          <p>© 2026 OKAREA. Todos los derechos reservados.</p>
+          <div className="flex items-center gap-4">
+            <a href="#privacy" className="hover:text-brand-burgundy transition-colors">Privacidad</a>
+            <a href="#terms" className="hover:text-brand-burgundy transition-colors">Términos</a>
+            <a href="#contact" className="hover:text-brand-burgundy transition-colors">Contacto</a>
           </div>
         </div>
       </div>
