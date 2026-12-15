@@ -44,7 +44,7 @@ services:
       - .env.prod
     volumes:
       # Instaladores de la app de escritorio (ver desktop/scripts/publish-update.ps1)
-      - ./updates:/app/updates:ro
+      - ./updates/desktop:/app/updates:ro
     depends_on:
       - db
       - minio
