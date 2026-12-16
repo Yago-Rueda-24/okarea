@@ -27,7 +27,6 @@ const steps = [
     text: 'Ahora nos toca a nosotros. Con tus prendas y tus combinaciones, nuestro equipo te propondrá nuevas combinaciones y te ayudará a buscar prendas que encajen con tu estilo.',
     example: 'Nuevas combinaciones para ti',
     exIcon: 'stars',
-    last: true,
   },
 ];
 
@@ -128,8 +127,7 @@ export default function WelcomePage() {
                         <span className="material-symbols-outlined text-[26px]">{s.icon}</span>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full font-label-md text-label-md font-bold ${s.last ? 'bg-brand-burgundy text-brand-plum' : 'bg-plum-tint-soft text-brand-plum'
-                          }`}
+                        className="px-3 py-1 rounded-full font-label-md text-label-md font-bold bg-plum-tint-soft text-brand-plum"
                       >
                         PASO {i + 1}
                       </span>
@@ -138,12 +136,9 @@ export default function WelcomePage() {
                     <p className="font-body-sm text-body-sm text-brand-plum leading-relaxed">{s.text}</p>
                   </div>
                   <div
-                    className={`p-2 rounded-xl font-label-md text-label-sm flex items-center gap-2 ${s.last
-                        ? 'bg-brand-burgundy text-brand-plum justify-center'
-                        : 'bg-plum-tint-soft text-brand-plum border border-outline-variant'
-                      }`}
+                    className="p-2 rounded-xl font-label-md text-label-sm flex items-center gap-2 bg-plum-tint-soft text-brand-plum border border-outline-variant"
                   >
-                    <span className={`material-symbols-outlined text-[18px] shrink-0 ${s.last ? '' : 'text-brand-plum'}`}>
+                    <span className="material-symbols-outlined text-[18px] shrink-0 text-brand-plum">
                       {s.exIcon}
                     </span>
                     <span className="truncate">{s.example}</span>
@@ -157,8 +152,8 @@ export default function WelcomePage() {
         {/* Asesorías */}
         <section id="asesorias" className={`${wrap} py-10 md:py-16`}>
           <div className="flex flex-col gap-1 mb-10">
-            <span className={eyebrow}>Asesorías personalizadas</span>
-            <h2 className={h2}>Así funcionan nuestras asesorías</h2>
+            <span className={`${eyebrow} text-primary!`}>Asesorías personalizadas</span>
+            <h2 className={`${h2} text-primary!`}>Así funcionan nuestras asesorías</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -175,15 +170,15 @@ export default function WelcomePage() {
                   >
                     <span className="material-symbols-outlined text-[24px]">{a.icon}</span>
                   </div>
-                  <h3 className="font-headline-md text-headline-md font-bold text-brand-burgundy">{a.title}</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant max-w-lg">{a.text}</p>
+                  <h3 className="font-headline-md text-headline-md font-bold text-primary">{a.title}</h3>
+                  <p className="font-body-md text-body-md text-primary max-w-lg">{a.text}</p>
                 </div>
                 {a.chips && (
                   <div className="flex flex-wrap gap-2">
                     {a.chips.map((c) => (
                       <span
                         key={c}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-bright text-brand-burgundy font-label-md text-label-md border border-outline-variant"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-bright text-primary font-label-md text-label-md border border-outline-variant"
                       >
                         <span className="material-symbols-outlined text-[16px]">done</span> {c}
                       </span>
@@ -200,17 +195,17 @@ export default function WelcomePage() {
           <div className="rounded-3xl bg-surface-container p-6 sm:p-10 border border-outline-variant">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-5 flex flex-col gap-4">
-                <span className={eyebrow}>Blog de OKAREA</span>
-                <h2 className={h2}>Tiendas, marcas y estilos para inspirarte</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant">
+                <span className={`${eyebrow} text-primary!`}>Blog de OKAREA</span>
+                <h2 className={`${h2} text-primary!`}>Tiendas, marcas y estilos para inspirarte</h2>
+                <p className="font-body-md text-body-md text-primary">
                   Explora nuestro blog con sugerencias de tiendas, marcas y estilos seleccionados por nuestros estilistas. Encuentra nueva inspiración y accede directamente a cada tienda.
                 </p>
                 <div className="flex flex-col gap-2 pt-1">
-                  <div className="flex items-center gap-2 font-label-md text-sm font-bold text-brand-burgundy">
+                  <div className="flex items-center gap-2 font-label-md text-sm font-bold text-primary">
                     <span className="material-symbols-outlined text-brand-plum text-[20px] shrink-0">article</span>
                     <span>Sugerencias de tiendas, marcas y estilos</span>
                   </div>
-                  <div className="flex items-center gap-2 font-label-md text-sm font-bold text-brand-burgundy">
+                  <div className="flex items-center gap-2 font-label-md text-sm font-bold text-primary">
                     <span className="material-symbols-outlined text-brand-plum text-[20px] shrink-0">open_in_new</span>
                     <span>Acceso directo a las tiendas desde el blog</span>
                   </div>
@@ -241,8 +236,8 @@ export default function WelcomePage() {
                       <span className="material-symbols-outlined text-[20px]">auto_stories</span>
                     </div>
                     <div>
-                      <p className="font-title-md text-title-md font-bold text-brand-burgundy">Blog &amp; Guía de Tiendas OKAREA</p>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">Inspiración diaria con acceso directo</p>
+                      <p className="font-title-md text-title-md font-bold text-primary">Blog &amp; Guía de Tiendas OKAREA</p>
+                      <p className="font-body-sm text-body-sm text-primary">Inspiración diaria con acceso directo</p>
                     </div>
                   </div>
                 </div>

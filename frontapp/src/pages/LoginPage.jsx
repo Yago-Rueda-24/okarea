@@ -88,11 +88,11 @@ export default function LoginPage() {
           >
             <span className="material-symbols-outlined text-[26px]">downloading</span>
           </Link>
-          <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-medium">
-            Salon Privé • Acceso a Miembros
+          <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium">
+            Acceso a Miembros
           </span>
           <Link to="/welcome">
-            <h1 className="font-headline-lg text-headline-lg text-on-surface mt-space-xs tracking-tight hover:text-primary transition-colors">
+            <h1 className="font-headline-lg text-headline-lg text-primary mt-space-xs tracking-tight hover:text-primary transition-colors">
               Ok Area
             </h1>
           </Link>
@@ -159,13 +159,13 @@ export default function LoginPage() {
                   
                   </span>
                 </div>
-                <h2 className="font-headline-lg text-headline-lg text-on-surface" id="form-heading">
+                <h2 className="font-headline-lg text-headline-lg text-primary" id="form-heading">
                   {isLogin
                     ? 'Bienvenido de nuevo'
                     : 'Solicite su Acceso Privado'}
                 </h2>
                 <p
-                  className="font-body-md text-body-md text-on-surface-variant mt-1"
+                  className="font-body-md text-body-md text-primary mt-1"
                   id="form-subheading"
                 >
                   {isLogin
@@ -191,13 +191,13 @@ export default function LoginPage() {
                   <div className="space-y-space-md animate-fade-in" id="register-fields">
                     <div>
                       <label
-                        className="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1.5 font-medium"
+                        className="block font-label-sm text-label-sm uppercase tracking-widest text-primary mb-1.5 font-medium"
                         htmlFor="name"
                       >
-                        Nombre Completo o Razón de Archivo
+                        Nombre Completo
                       </label>
                       <div className="relative">
-                        <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">
+                        <span className="material-symbols-outlined absolute left-3 top-3 text-primary text-lg">
                           badge
                         </span>
                         <input
@@ -220,13 +220,13 @@ export default function LoginPage() {
                 {/* Email Input */}
                 <div>
                   <label
-                    className="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1.5 font-medium"
+                    className="block font-label-sm text-label-sm uppercase tracking-widest text-primary mb-1.5 font-medium"
                     htmlFor="email"
                   >
                     Dirección de Correo Electrónico
                   </label>
                   <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">
+                    <span className="material-symbols-outlined absolute left-3 top-3 text-primary text-lg">
                       alternate_email
                     </span>
                     <input
@@ -248,7 +248,7 @@ export default function LoginPage() {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label
-                      className="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-medium"
+                      className="block font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium"
                       htmlFor="password"
                     >
                       Contraseña de Seguridad
@@ -267,7 +267,7 @@ export default function LoginPage() {
                     )}
                   </div>
                   <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">
+                    <span className="material-symbols-outlined absolute left-3 top-3 text-primary text-lg">
                       key
                     </span>
                     <input
@@ -299,17 +299,17 @@ export default function LoginPage() {
                 {!isLogin && (
                   <div className="animate-fade-in">
                     <label
-                      className="block font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1.5 font-medium"
+                      className="block font-label-sm text-label-sm uppercase tracking-widest text-primary mb-1.5 font-medium"
                       htmlFor="confirmPassword"
                     >
                       Confirmar Contraseña de Seguridad
                     </label>
                     <div className="relative">
-                      <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">
+                      <span className="material-symbols-outlined absolute left-3 top-3 text-primary text-lg">
                         lock_reset
                       </span>
                       <input
-                        className="w-full pl-10 pr-10 py-2.5 bg-surface rounded-lg font-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary shadow-xs transition-all"
+                        className="w-full pl-10 pr-10 py-2.5 bg-surface rounded-lg font-body-md text-on-surface placeholder:text-primary focus:bg-surface-container-lowest focus:outline-none focus:ring-1 focus:ring-primary shadow-xs transition-all"
                         id="confirmPassword"
                         placeholder="••••••••••••"
                         required={!isLogin}
