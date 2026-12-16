@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import secBolsos from '../assets/welcome/sections/bolsos2.png';
-import secCalzado from '../assets/welcome/sections/calzado.png';
-import secRopa from '../assets/welcome/sections/ropa2.png';
-import secAccesorios from '../assets/welcome/sections/accesorios2.png';
+import secBolsos from '../assets/welcome/sections/bolsos-vintage.png';
+import secCalzado from '../assets/welcome/sections/calzado-mocasines.png';
+import secRopa from '../assets/welcome/sections/ropa-vintage.png';
+import secAccesorios from '../assets/welcome/sections/accesorios-vintage.png';
 import fondoWeb from '../assets/welcome/fondoweb2.jpeg';
 import fondoPantalla from '../assets/welcome/fondomovil2.jpeg';
 import imgEvento from '../assets/welcome/evento.png';
@@ -361,7 +361,7 @@ export default function Welcome() {
             <span>La app de Okarea</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-tight text-[#111827]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight uppercase leading-tight text-[#faa18f]">
             Tu estilo, <br className="hidden sm:block" />
             <span className="text-[#faa18f]">en una sola app</span>
           </h2>
