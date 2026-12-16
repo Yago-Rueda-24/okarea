@@ -63,7 +63,7 @@ const advisory = [
 
 export default function WelcomePage() {
   return (
-    <div className="w-full min-h-screen bg-surface font-body-md text-on-surface antialiased flex flex-col">
+    <div className="w-full min-h-screen landing-fraunces bg-surface font-body-md text-on-surface antialiased flex flex-col">
       <WelcomeHeader />
 
       <main className="w-full pt-20 flex-1">
@@ -76,7 +76,7 @@ export default function WelcomePage() {
             </div>
 
             <h1 className="font-display-lg text-4xl md:text-6xl font-bold leading-tight text-on-brand-plum text-balance max-w-3xl">
-              <em className="italic">Digitaliza</em> tu armario, <em className="italic">multiplica</em> tus posibilidades
+              Digitaliza tu armario, multiplica tus posibilidades
             </h1>
 
             <p className="font-body-lg text-body-lg text-plum-tint-soft max-w-xl text-pretty">
@@ -106,12 +106,12 @@ export default function WelcomePage() {
         </section>
 
         {/* Cómo funciona */}
-        <section id="como-funciona" className="w-full bg-surface-container-low py-10 md:py-16">
+        <section id="como-funciona" className="w-full bg-surface py-10 md:py-16">
           <div className={wrap}>
             <div className="text-center max-w-xl mx-auto mb-10 flex flex-col items-center gap-2">
               <span className={eyebrow}>Paso a paso</span>
-              <h2 className={h2}>Tres pasos hacia tu armario digital</h2>
-              <p className="font-body-md text-body-md text-on-surface-variant">
+              <h2 className={`${h2} text-brand-plum!`}>Tres pasos hacia tu armario digital</h2>
+              <p className="font-body-md text-body-md text-brand-plum">
                 Digitaliza tus prendas, muéstranos tu estilo y deja que nuestros estilistas multipliquen tus combinaciones.
               </p>
             </div>
@@ -128,22 +128,20 @@ export default function WelcomePage() {
                         <span className="material-symbols-outlined text-[26px]">{s.icon}</span>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full font-label-md text-label-md font-bold ${
-                          s.last ? 'bg-brand-burgundy text-on-brand-burgundy' : 'bg-plum-tint-soft text-brand-burgundy'
-                        }`}
+                        className={`px-3 py-1 rounded-full font-label-md text-label-md font-bold ${s.last ? 'bg-brand-burgundy text-brand-plum' : 'bg-plum-tint-soft text-brand-plum'
+                          }`}
                       >
                         PASO {i + 1}
                       </span>
                     </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-brand-burgundy">{s.title}</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{s.text}</p>
+                    <h3 className="font-title-lg text-title-lg font-bold text-brand-plum">{s.title}</h3>
+                    <p className="font-body-sm text-body-sm text-brand-plum leading-relaxed">{s.text}</p>
                   </div>
                   <div
-                    className={`p-2 rounded-xl font-label-md text-label-sm flex items-center gap-2 ${
-                      s.last
-                        ? 'bg-brand-burgundy text-on-brand-burgundy justify-center'
-                        : 'bg-plum-tint-soft text-brand-burgundy border border-outline-variant'
-                    }`}
+                    className={`p-2 rounded-xl font-label-md text-label-sm flex items-center gap-2 ${s.last
+                        ? 'bg-brand-burgundy text-brand-plum justify-center'
+                        : 'bg-plum-tint-soft text-brand-plum border border-outline-variant'
+                      }`}
                   >
                     <span className={`material-symbols-outlined text-[18px] shrink-0 ${s.last ? '' : 'text-brand-plum'}`}>
                       {s.exIcon}
@@ -167,15 +165,13 @@ export default function WelcomePage() {
             {advisory.map((a) => (
               <article
                 key={a.title}
-                className={`${a.span} p-6 sm:p-8 rounded-3xl border border-outline-variant flex flex-col justify-between gap-6 ${
-                  a.tint ? 'bg-plum-tint-soft' : 'bg-surface-container-lowest shadow-sm'
-                }`}
+                className={`${a.span} p-6 sm:p-8 rounded-3xl border border-outline-variant flex flex-col justify-between gap-6 ${a.tint ? 'bg-plum-tint-soft' : 'bg-surface-container-lowest shadow-sm'
+                  }`}
               >
                 <div className="flex flex-col gap-2">
                   <div
-                    className={`w-11 h-11 rounded-xl text-brand-burgundy flex items-center justify-center ${
-                      a.tint ? 'bg-surface-bright shadow-sm' : 'bg-plum-tint-soft'
-                    }`}
+                    className={`w-11 h-11 rounded-xl text-brand-burgundy flex items-center justify-center ${a.tint ? 'bg-surface-bright shadow-sm' : 'bg-plum-tint-soft'
+                      }`}
                   >
                     <span className="material-symbols-outlined text-[24px]">{a.icon}</span>
                   </div>

@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #4f1418;
+  --color-primary: #faa18f;
   --color-on-primary: #ffffff;
-  --color-primary-container: #694491;
+  --color-primary-container: #faa18f;
   --color-on-primary-container: #ffffff;
-  --color-primary-fixed: #efdbff;
-  --color-primary-fixed-dim: #d9b8f5;
-  --color-on-primary-fixed: #2b0052;
-  --color-on-primary-fixed-variant: #4f1418;
-  --color-inverse-primary: #efdbff;
+  --color-primary-fixed: #ffdbd3;
+  --color-primary-fixed-dim: #fcc0b3;
+  --color-on-primary-fixed: #3d0f05;
+  --color-on-primary-fixed-variant: #733427;
+  --color-inverse-primary: #ffdbd3;
 
-  --color-secondary: #694491;
+  --color-secondary: #faa18f;
   --color-on-secondary: #ffffff;
   --color-secondary-container: #ffedec;
-  --color-on-secondary-container: #4f1418;
-  --color-secondary-fixed: #f9ecff;
-  --color-secondary-fixed-dim: #efdbff;
-  --color-on-secondary-fixed: #2b0052;
-  --color-on-secondary-fixed-variant: #4f1418;
+  --color-on-secondary-container: #733427;
+  --color-secondary-fixed: #FEEBE7;
+  --color-secondary-fixed-dim: #ffdbd3;
+  --color-on-secondary-fixed: #3d0f05;
+  --color-on-secondary-fixed-variant: #733427;
 
   --color-tertiary: #785600;
   --color-on-tertiary: #ffffff;
@@ -29,25 +29,25 @@
   --color-on-tertiary-fixed: #271900;
   --color-on-tertiary-fixed-variant: #5d4200;
 
-  --color-surface: #f8edfc;
-  --color-on-surface: #4f1418;
-  --color-surface-variant: #e9dfed;
-  --color-on-surface-variant: #4b4450;
+  --color-surface: #FEEBE7;
+  --color-on-surface: #733427;
+  --color-surface-variant: #f8d8d1;
+  --color-on-surface-variant: #5A3832;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f6eef6;
-  --color-surface-container: #e9dfed;
-  --color-surface-container-high: #dfd3e4;
-  --color-surface-container-highest: #d6cadb;
-  --color-surface-bright: #fffbff;
-  --color-surface-dim: #d8cddd;
-  --color-surface-tint: #694491;
-  --color-inverse-surface: #4f1418;
-  --color-inverse-on-surface: #f9ecff;
-  --color-background: #f8edfc;
-  --color-on-background: #4f1418;
+  --color-surface-container-low: #fff5f3;
+  --color-surface-container: #fbe0da;
+  --color-surface-container-high: #f7d4cc;
+  --color-surface-container-highest: #f2c8bf;
+  --color-surface-bright: #fffbfa;
+  --color-surface-dim: #eccbc4;
+  --color-surface-tint: #faa18f;
+  --color-inverse-surface: #733427;
+  --color-inverse-on-surface: #FEEBE7;
+  --color-background: #FEEBE7;
+  --color-on-background: #733427;
 
-  --color-outline: #7c7481;
-  --color-outline-variant: #cdc3d1;
+  --color-outline: #85736f;
+  --color-outline-variant: #dcc3be;
 
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
@@ -55,12 +55,12 @@
   --color-on-error-container: #93000a;
 
   /* Paleta de marca */
-  --color-brand-plum: #694491;
+  --color-brand-plum: #faa18f;
   --color-on-brand-plum: #ffffff;
-  --color-brand-burgundy: #4f1418;
+  --color-brand-burgundy: #733427;
   --color-on-brand-burgundy: #ffffff;
-  --color-plum-tint-soft: #f9ecff;
-  --color-plum-tint-mid: #efdbff;
+  --color-plum-tint-soft: #fff1ee;
+  --color-plum-tint-mid: #ffdbd3;
   --color-burgundy-tint: #ffedec;
   --color-success: #2b5b46;
 
@@ -177,4 +177,22 @@
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* La landing usa Fraunces: redefine las fuentes del tema solo dentro de ella.
+   Los iconos (Material Symbols) conservan su propia fuente. */
+.landing-fraunces {
+  --font-body-lg: "Fraunces", serif;
+  --font-body-md: "Fraunces", serif;
+  --font-body-sm: "Fraunces", serif;
+  --font-title-lg: "Fraunces", serif;
+  --font-title-md: "Fraunces", serif;
+  --font-label-md: "Fraunces", serif;
+  --font-label-sm: "Fraunces", serif;
+  --font-headline-xl: "Fraunces", serif;
+  --font-headline-lg: "Fraunces", serif;
+  --font-headline-md: "Fraunces", serif;
+  --font-display-lg: "Fraunces", serif;
+  --font-display-lg-mobile: "Fraunces", serif;
+  --font-headline-xl-mobile: "Fraunces", serif;
 }
