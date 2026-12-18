@@ -85,6 +85,13 @@ export class AsesoriaAdminController {
     return this.asesoriaService.desmarcarListoParaCerrar(id, 'asesor');
   }
 
+  @Get('solicitudes/:id/outfits-cliente')
+  async obtenerOutfitsExistentesDelCliente(@Param('id') id: string) {
+    const asesoria = await this.asesoriaService.obtenerAsesoriaPorId(id);
+    if (!asesoria.user?.id) return [];
+    return this.outfitsService.findAllByUser(asesoria.user.id);
+  }
+
   @Get('solicitudes/:id/outfits')
   async obtenerOutfitsDeAsesoria(@Param('id') id: string) {
     return this.outfitsService.findAllByAsesoria(id);

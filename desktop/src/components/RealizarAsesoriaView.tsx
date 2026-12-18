@@ -65,6 +65,7 @@ export default function RealizarAsesoriaView({
   const [asesoria, setAsesoria] = useState<SolicitudAsesoria | null>(null);
   const [wardrobe, setWardrobe] = useState<PrendaItem[]>([]);
   const [outfits, setOutfits] = useState<OutfitDraft[]>([]);
+  const [outfitsCliente, setOutfitsCliente] = useState<OutfitDraft[]>([]);
   const [mensajes, setMensajes] = useState<MensajeAsesoria[]>([]);
   const [inputText, setInputText] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -79,7 +80,7 @@ export default function RealizarAsesoriaView({
   const [notaOutfit, setNotaOutfit] = useState('');
   const [selectedPrendaIds, setSelectedPrendaIds] = useState<string[]>([]);
 
-  const [pestana, setPestana] = useState<'armario' | 'conjuntos'>('armario');
+  const [pestana, setPestana] = useState<'armario' | 'conjuntos' | 'existentes'>('armario');
   const [visor, setVisor] = useState<{ prendas: PrendaItem[]; index: number } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -130,6 +131,18 @@ export default function RealizarAsesoriaView({
     }
   };
 
+  const fetchOutfitsCliente = async () => {
+    try {
+      const res = await fetch(
+        `${API_BASE_URL}/armario/asesoria/admin/solicitudes/${asesoriaId}/outfits-cliente`,
+        { headers: authHeaders() },
+      );
+      if (res.ok) setOutfitsCliente(await res.json());
+    } catch {
+      // ignorar
+    }
+  };
+
   const fetchMensajes = async () => {
     try {
       const res = await fetch(
@@ -146,6 +159,7 @@ export default function RealizarAsesoriaView({
     fetchDetalle();
     fetchWardrobe();
     fetchOutfits();
+    fetchOutfitsCliente();
   }, [asesoriaId]);
 
   useEffect(() => {
@@ -366,9 +380,13 @@ export default function RealizarAsesoriaView({
                 <Shirt className="w-4 h-4 text-primary" />
                 Armario ({wardrobe.length})
               </button>
+              <button type="button" onClick={() => setPestana('existentes')} className={tab(pestana === 'existentes')}>
+                <Shirt className="w-4 h-4 text-primary" />
+                Outfits del cliente ({outfitsCliente.length})
+              </button>
               <button type="button" onClick={() => setPestana('conjuntos')} className={tab(pestana === 'conjuntos')}>
                 <Sparkles className="w-4 h-4 text-primary" />
-                Conjuntos ({outfits.length})
+                Conjuntos de la sesión ({outfits.length})
               </button>
             </div>
             {!isBuilderOpen && (
@@ -516,6 +534,54 @@ export default function RealizarAsesoriaView({
                     {outfit.notaEstilista && (
                       <p className="text-xs text-[#55433e] italic">"{outfit.notaEstilista}"</p>
                     )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {pestana === 'existentes' && (
+            <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
+              <p className="text-[11px] text-[#88726c] italic">
+                Outfits que el cliente ya tenía creados antes de esta sesión.
+              </p>
+              {outfitsCliente.length === 0 && (
+                <p className="text-center text-xs text-[#88726c] py-10">
+                  El cliente no tiene outfits creados.
+                </p>
+              )}
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-3">
+                {outfitsCliente.map((outfit) => (
+                  <div key={outfit.id} className="p-3 rounded-xl bg-[#faf2ee]/60 border border-[#eee7e3] space-y-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#1e1b19] truncate">{outfit.nombre}</p>
+                      {outfit.ocasion && <p className="text-xs text-[#88726c]">{outfit.ocasion}</p>}
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {outfit.items.map((item, index) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() =>
+                            setVisor({ prendas: outfit.items.map((i) => i.prenda), index })
+                          }
+                          title={item.prenda?.nombre}
+                          className="aspect-[3/4] rounded-lg overflow-hidden bg-white border border-[#eee7e3] cursor-pointer"
+                        >
+                          {item.prenda?.fotoUrl ? (
+                            <img
+                              src={formatImageUrl(item.prenda.fotoUrl)}
+                              alt={item.prenda.nombre}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
+                            <Shirt className="w-6 h-6 m-auto text-[#88726c]/40" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
