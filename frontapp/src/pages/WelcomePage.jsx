@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import WelcomeHeader from '../components/welcome/WelcomeHeader';
 import WelcomeFooter from '../components/welcome/WelcomeFooter';
+import fondoWeb from '../assets/fondoweb.webp';
+import fondoMovil from '../assets/fondomovil.webp';
 
 const wrap = 'max-w-[1280px] mx-auto px-4 md:px-8';
 const eyebrow = 'font-label-md text-label-md uppercase tracking-widest text-brand-plum';
@@ -133,10 +135,10 @@ export default function WelcomePage() {
                       </span>
                     </div>
                     <h3 className="font-title-lg text-title-lg font-bold text-brand-plum">{s.title}</h3>
-                    <p className="font-body-sm text-body-sm text-brand-plum leading-relaxed">{s.text}</p>
+                    <p className="font-body-sm text-body-md text-brand-plum leading-relaxed">{s.text}</p>
                   </div>
                   <div
-                    className="p-2 rounded-xl font-label-md text-label-sm flex items-center gap-2 bg-plum-tint-soft text-brand-plum border border-outline-variant"
+                    className="p-2 rounded-xl font-label-md text-label-md flex items-center gap-2 bg-plum-tint-soft text-brand-plum border border-outline-variant"
                   >
                     <span className="material-symbols-outlined text-[18px] shrink-0 text-brand-plum">
                       {s.exIcon}
@@ -225,21 +227,19 @@ export default function WelcomePage() {
 
               <div className="lg:col-span-7">
                 <div className="relative w-full h-72 md:h-80 rounded-2xl overflow-hidden border border-outline-variant shadow-md">
-                  <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrAbMs9HqilDuVa3ZZazlvkPCo1SpyirqeZwN-1R2So9wa3oude-42rTlUFBgq-Ye9LI1b4zY-XojQCHUi8Rz_D6RdnFXfaEdbns7-Z5RVcePfo8Q3asgc95C4SPs-FryQCWrRzJycnm1z51g6U8AeqK424zQ09Bc6GgFsqldrKaraGiHef1bhUr2n4oYM1TmFlNFEPCpBFDgmPz_v6Qfo2JWrKX4WvaLcQqD5JwW422JrW5Nfw99wenVX4"
-                    alt="Interior de boutique showroom de moda"
-                    className="w-full h-full object-cover"
-                  />
+                  <picture>
+                    <source media="(min-width: 768px)" srcSet={fondoWeb} />
+                    <img
+                      src={fondoMovil}
+                      alt="Interior de boutique showroom de moda"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-burgundy/60 via-transparent to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-surface-bright px-4 py-2 rounded-2xl shadow-lg flex items-center gap-2 border border-outline-variant">
-                    <div className="w-9 h-9 rounded-full bg-brand-plum text-on-brand-plum flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[20px]">auto_stories</span>
-                    </div>
-                    <div>
-                      <p className="font-title-md text-title-md font-bold text-primary">Blog &amp; Guía de Tiendas OKAREA</p>
-                      <p className="font-body-sm text-body-sm text-primary">Inspiración diaria con acceso directo</p>
-                    </div>
-                  </div>
+                  <h3 className="absolute top-1/2 -translate-y-1/2 inset-x-0 text-center font-['Fraunces',serif] italic text-3xl sm:text-4xl md:text-5xl font-light uppercase tracking-wider sm:tracking-[0.2em] text-[#Feebe7] drop-shadow-2xl leading-none">
+                    {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: '2-digit', year: '2-digit' }).replaceAll('/', '’')}
+                  </h3>
                 </div>
               </div>
             </div>

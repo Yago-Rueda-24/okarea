@@ -37,7 +37,7 @@ export default function AccessModal({ isOpen, onClose }) {
           <span className="material-symbols-outlined text-[22px]">close</span>
         </button>
 
-        <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">
+        <span className="font-label-sm text-label-md uppercase tracking-widest text-primary font-semibold">
           Solicitud de Atelier
         </span>
         <h3 className="font-headline-md text-headline-md text-on-surface mt-1 mb-2">
@@ -58,7 +58,7 @@ export default function AccessModal({ isOpen, onClose }) {
         ) : (
           <form className="space-y-space-md" id="leadForm" onSubmit={handleSubmit}>
             <div>
-              <label className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface mb-1">
+              <label className="block font-label-sm text-label-md uppercase tracking-wider text-on-surface mb-1">
                 Nombre Completo
               </label>
               <input
@@ -72,7 +72,7 @@ export default function AccessModal({ isOpen, onClose }) {
             </div>
 
             <div>
-              <label className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface mb-1">
+              <label className="block font-label-sm text-label-md uppercase tracking-wider text-on-surface mb-1">
                 Correo Electrónico Privado
               </label>
               <input
@@ -86,7 +86,7 @@ export default function AccessModal({ isOpen, onClose }) {
             </div>
 
             <div>
-              <label className="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface mb-1">
+              <label className="block font-label-sm text-label-md uppercase tracking-wider text-on-surface mb-1">
                 Ciudad de Residencia Principal
               </label>
               <select
