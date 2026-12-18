@@ -4,7 +4,6 @@ import Header from './Header';
 import Sidebar from './Sidebar';
 import NotificacionesProvider from '../../context/NotificacionesContext';
 import NewPrendaModal from '../prendas/NewPrendaModal';
-import { PRENDAS_MOCK } from '../../mocks/prendasData';
 import {
   getPrendasApi,
   createPrendaApi,
@@ -17,8 +16,8 @@ export default function AppLayout() {
   const { isAuthenticated, token } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [isNewPrendaModalOpen, setIsNewPrendaModalOpen] = useState(false);
-  const [prendas, setPrendas] = useState(PRENDAS_MOCK);
-  const [selectedPrendaId, setSelectedPrendaId] = useState(() => PRENDAS_MOCK[0]?.id || 1);
+  const [prendas, setPrendas] = useState([]);
+  const [selectedPrendaId, setSelectedPrendaId] = useState(null);
   const [isLoadingPrendas] = useState(false);
 
   // Fetch prendas from backend using Axios
@@ -26,12 +25,12 @@ export default function AppLayout() {
     if (!token) return;
     try {
       const serverPrendas = await getPrendasApi();
-      if (serverPrendas && serverPrendas.length > 0) {
+      if (serverPrendas) {
         setPrendas(serverPrendas);
-        setSelectedPrendaId(serverPrendas[0].id);
+        setSelectedPrendaId(serverPrendas[0]?.id ?? null);
       }
     } catch (err) {
-      console.warn('No se pudieron sincronizar las prendas del servidor, usando catálogo local:', err);
+      console.warn('No se pudieron sincronizar las prendas del servidor, ', err);
     }
   }, [token]);
 
@@ -40,9 +39,9 @@ export default function AppLayout() {
     if (isAuthenticated && token) {
       getPrendasApi()
         .then((serverPrendas) => {
-          if (!ignore && serverPrendas && serverPrendas.length > 0) {
+          if (!ignore && serverPrendas) {
             setPrendas(serverPrendas);
-            setSelectedPrendaId(serverPrendas[0].id);
+            setSelectedPrendaId(serverPrendas[0]?.id ?? null);
           }
         })
         .catch((err) => {
